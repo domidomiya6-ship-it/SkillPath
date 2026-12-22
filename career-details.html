@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Details | SkillPath</title>
+  <meta name="description" content="Detailed information about an IT career: skills, tools, learning topics and growth.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="student-shell.css">
+  <link rel="stylesheet" href="career-details.css">
+  <script src="sync.js"></script>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("skillpath-theme");
+        if (!t && window.matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+<link rel="stylesheet" href="i18n.css"><script src="i18n.js"></script></head>
+<body data-page="recommendations.html">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="dash">
+
+  <!-- ===== Shared student sidebar (the menu links are drawn by student-shell.js from one list; set data-page on <body>). Career Details has no menu item, so Career Recommendations is highlighted. ===== -->
+  <aside class="sidebar" id="sidebar" aria-label="Student sidebar">
+    <a href="dashboard.html" class="logo logo-light"><span class="logo-mark">S</span><span>SkillPath</span></a>
+    <nav class="side-nav" aria-label="Student dashboard" data-side-menu="main"></nav>
+    <nav class="side-nav side-foot" aria-label="Account" data-side-menu="account"></nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <div class="dash-main">
+    <!-- ===== Shared top navigation ===== -->
+    <header class="topbar">
+      <button class="side-toggle" id="sideToggle" aria-label="Open sidebar" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <p class="top-title">Career Details</p>
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode">&#127769;</button>
+      <a href="profile.html" class="user-chip" aria-label="My profile">
+        <span class="mini-avatar" aria-hidden="true">S</span>
+        <span class="user-name">My Profile</span>
+      </a>
+    </header>
+
+  <main id="main">
+    <!-- Career header: filled by career-details.js from ?career=<id> -->
+    <section class="cd-hero">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="careers.html">Career Paths</a><span aria-hidden="true">/</span><span id="crumbName">Loading…</span></nav>
+        <div id="heroBox"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cd-grid" id="detailGrid" aria-live="polite"></div>
+        <div class="cd-missing" id="notFound" hidden>
+          <h2>Career not found</h2>
+          <p>We could not find that career. Choose one of the eight career paths below.</p>
+          <div class="chips" id="allCareers"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  </div><!-- /.dash-main -->
+</div><!-- /.dash -->
+
+  <script src="student-shell.js"></script>
+  <!-- Shared career data (Stage 2A-1): load before the page script -->
+  <script src="data/shared-data.js"></script>
+  <script src="data/career-data.js"></script>
+  <script src="career-details.js"></script>
+</body>
+</html>

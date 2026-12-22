@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings | SkillPath</title>
+  <meta name="description" content="Manage your SkillPath account, password, notifications, appearance and privacy.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="edit-profile.css">
+  <link rel="stylesheet" href="settings.css">
+  <script src="sync.js"></script>
+<script>
+    (function () {
+      try {
+        var t = localStorage.getItem("skillpath-theme");
+        if (!t && window.matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+<link rel="stylesheet" href="i18n.css"><script src="i18n.js"></script></head>
+<body class="ep">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="ep-overlay" id="overlay"></div>
+
+  <!-- ===== Sidebar (same links as the other dashboard pages; Settings is active) ===== -->
+  <aside class="ep-side" id="sidebar" aria-label="Dashboard navigation">
+    <a href="dashboard.html" class="logo logo-light ep-logo" aria-label="SkillPath dashboard"><span class="logo-mark">S</span><span>SkillPath</span></a>
+    <nav class="ep-nav">
+      <a href="dashboard.html"><span aria-hidden="true">🏠</span>Dashboard</a>
+      <p class="ep-nav-head">Stage 1 · Discover yourself</p>
+      <a href="discover-skills.html"><span aria-hidden="true">✅</span>Find My Skills</a>
+      <p class="ep-nav-head">Stage 2 · Discover careers</p>
+      <a href="recommendations.html"><span aria-hidden="true">🧭</span>My Career Matches</a>
+      <a href="careers.html"><span aria-hidden="true">📚</span>Explore All Careers (optional)</a>
+      <p class="ep-nav-head">Stage 3 · Develop yourself</p>
+      <a href="roadmap.html"><span aria-hidden="true">🗺️</span>Learn Roadmap</a>
+      <a href="assignments.html"><span aria-hidden="true">✏️</span>Practice Projects</a>
+      <p class="ep-nav-head">Account</p>
+      <a href="profile.html"><span aria-hidden="true">👤</span>My Profile</a>
+      <a href="settings.html" class="active" aria-current="page"><span aria-hidden="true">⚙️</span>Settings</a>
+      <a href="help.html"><span aria-hidden="true">❓</span>Help &amp; Support</a>
+    </nav>
+    <a href="login.html" class="ep-logout"><span aria-hidden="true">🚪</span>Logout</a>
+  </aside>
+
+  <div class="ep-main">
+    <!-- ===== Top navigation ===== -->
+    <header class="ep-top">
+      <button class="ep-icon" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+      <h1 class="ep-title">Settings</h1>
+      <div class="ep-top-right">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">🌙</button>
+        <a href="profile.html" class="chip-user" aria-label="My profile"><span class="mini-av" id="topAv" aria-hidden="true">S</span><span id="topName">Student</span></a>
+      </div>
+    </header>
+
+    <main id="main" class="ep-content">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="dashboard.html">Dashboard</a><span aria-hidden="true">/</span><span>Settings</span></nav>
+      <p class="note"><strong>Note.</strong> Notification, privacy and password-change forms are currently frontend previews. Log out and Delete account connect to the server when it is running.</p>
+
+      <nav class="snav" aria-label="Settings sections">
+        <a href="#account">Account</a><a href="#password">Password</a><a href="#notifications">Notifications</a>
+        <a href="#appearance">Appearance</a><a href="#language">Language</a><a href="#privacy">Privacy</a><a href="#actions">Account actions</a>
+      </nav>
+
+      <!-- 1. Account -->
+      <section class="panel" id="account" aria-labelledby="hAcc">
+        <h2 id="hAcc">Account settings</h2>
+        <h3 class="sub">Student account information</h3>
+        <dl class="info" id="accInfo"></dl>
+        <h3 class="sub">Email information</h3>
+        <dl class="info" id="mailInfo"></dl>
+        <p class="hint">To change your name, email or university details, use <a class="link" href="edit-profile.html">Edit Profile</a>.</p>
+      </section>
+
+      <!-- 2. Password -->
+      <section class="panel" id="password" aria-labelledby="hPw">
+        <h2 id="hPw">Password settings</h2>
+        <div class="msg" id="pwMsg" role="alert" hidden></div>
+        <form id="pwForm" novalidate>
+          <div class="fg"><label for="curPw">Current password</label>
+            <div class="pw"><input type="password" id="curPw" autocomplete="current-password"><button type="button" class="pw-toggle" data-for="curPw" aria-label="Show password" aria-pressed="false">Show</button></div>
+            <p class="err" id="curPwError"></p></div>
+          <div class="fg"><label for="newPw">New password</label>
+            <div class="pw"><input type="password" id="newPw" autocomplete="new-password"><button type="button" class="pw-toggle" data-for="newPw" aria-label="Show password" aria-pressed="false">Show</button></div>
+            <div class="strength" aria-hidden="true"><i id="strBar"></i></div>
+            <p class="hint" id="strText" aria-live="polite">Use 8 or more characters with letters, numbers and symbols.</p>
+            <p class="err" id="newPwError"></p></div>
+          <div class="fg"><label for="confPw">Confirm new password</label>
+            <div class="pw"><input type="password" id="confPw" autocomplete="new-password"><button type="button" class="pw-toggle" data-for="confPw" aria-label="Show password" aria-pressed="false">Show</button></div>
+            <p class="err" id="confPwError"></p></div>
+          <button type="submit" class="btn btn-primary btn-sm">Update password</button>
+        </form>
+      </section>
+
+      <!-- 3. Notifications -->
+      <section class="panel" id="notifications" aria-labelledby="hNot">
+        <h2 id="hNot">Notification settings</h2>
+        <div class="msg" id="notMsg" role="status" hidden></div>
+        <div class="set-row"><div><b>Email notifications</b><p>Allow SkillPath to send you emails. Turning this off pauses all reminders below.</p></div>
+          <label class="switch"><input type="checkbox" role="switch" id="emailNotif" aria-label="Email notifications"><span class="slider"></span></label></div>
+        <div class="set-row"><div><b>Learning reminders</b><p>A nudge to keep going with your learning roadmap.</p>
+          <select id="learnFreq" aria-label="Learning reminder frequency"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></div>
+          <label class="switch"><input type="checkbox" role="switch" id="learnRem" aria-label="Learning reminders"><span class="slider"></span></label></div>
+        <div class="set-row"><div><b>Skill discovery reminders</b><p>A gentle reminder to try more discovery activities.</p>
+          <select id="assessFreq" aria-label="Discovery reminder frequency"><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="termly">Every term</option></select></div>
+          <label class="switch"><input type="checkbox" role="switch" id="assessRem" aria-label="Skill discovery reminders"><span class="slider"></span></label></div>
+        <button type="button" class="btn btn-primary btn-sm" id="saveNot">Save preferences</button>
+      </section>
+
+      <!-- 4. Appearance -->
+      <section class="panel" id="appearance" aria-labelledby="hApp">
+        <h2 id="hApp">Appearance settings</h2>
+        <p class="hint">Choose how SkillPath looks. Your choice applies straight away and is shared with every page.</p>
+        <div class="themes" role="radiogroup" aria-label="Colour mode">
+          <label class="theme-card"><input type="radio" name="theme" value="light"><span class="prev light-prev" aria-hidden="true"><i></i><i></i><i></i></span><b>☀️ Light mode</b><small>Bright and clean</small></label>
+          <label class="theme-card"><input type="radio" name="theme" value="dark"><span class="prev dark-prev" aria-hidden="true"><i></i><i></i><i></i></span><b>🌙 Dark mode</b><small>Easier on the eyes at night</small></label>
+        </div>
+      </section>
+
+      <!-- 5. Privacy -->
+      <section class="panel" id="privacy" aria-labelledby="hPriv">
+        <h2 id="hPriv">Privacy settings</h2>
+        <p class="hint">Sample privacy information for the preview. Replace it with your project's final privacy policy.</p>
+        <ul class="facts">
+          <li><b>What is stored:</b> your profile details and your discovery notes, answers and progress.</li>
+          <li><b>Why:</b> to show your Skill Evaluation, career suggestions and learning roadmap.</li>
+          <li><b>Your control:</b> you can edit your profile at any time and request account deletion below.</li>
+        </ul>
+        <div class="msg" id="privMsg" role="status" hidden></div>
+        <div class="set-row"><div><b>Let academic advisors view my results</b><p>Sample option. Advisors would only see your skill discovery summary.</p></div>
+          <label class="switch"><input type="checkbox" role="switch" id="advisor" aria-label="Let academic advisors view my results"><span class="slider"></span></label></div>
+        <p class="hint">Read the full <a class="link" href="privacy.html">Privacy Policy</a> when it is available.</p>
+        <button type="button" class="btn btn-primary btn-sm" id="savePriv">Save privacy settings</button>
+      </section>
+
+      <!-- 6. Account actions -->
+      <section class="panel" id="actions" aria-labelledby="hAct">
+        <h2 id="hAct">Account actions</h2>
+        <div class="set-row"><div><b>Log out</b><p>Sign out of SkillPath on this device.</p></div>
+          <button type="button" class="btn btn-outline btn-sm" id="logoutBtn">Log out</button></div>
+        <div class="danger">
+          <h3>Delete account</h3>
+          <p>Deleting an account would permanently remove your profile, discovery work, career suggestions and roadmap progress. This could not be undone.</p>
+          <p class="hint">When the SkillPath server is running, confirming below permanently deletes your account and saved progress.</p>
+          <button type="button" class="btn btn-danger btn-sm" id="deleteBtn">Request account deletion</button>
+        </div>
+        <div class="msg" id="delMsg" role="status" hidden></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="modal" id="logoutDialog" aria-labelledby="loTitle">
+    <h3 id="loTitle">Log out of SkillPath?</h3><p>You will return to the login page.</p>
+    <div class="modal-actions"><button type="button" class="btn btn-outline" data-close>Stay</button><a class="btn btn-primary" href="login.html">Log out</a></div>
+  </dialog>
+  <dialog class="modal" id="deleteDialog" aria-labelledby="dlTitle">
+    <h3 id="dlTitle">Delete your account?</h3>
+    <p>This permanently deletes your account and all saved progress. To confirm, type <b>DELETE</b> to confirm.</p>
+    <input type="text" id="delConfirm" class="del-input" aria-label="Type DELETE to confirm" autocomplete="off">
+    <div class="modal-actions"><button type="button" class="btn btn-outline" data-close>Cancel</button><button type="button" class="btn btn-danger" id="delGo" disabled>Delete account</button></div>
+  </dialog>
+
+  <script src="settings.js"></script>
+<script src="profile-chip.js"></script>
+</body>
+</html>

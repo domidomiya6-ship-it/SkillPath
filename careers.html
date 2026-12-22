@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Paths | SkillPath</title>
+  <meta name="description" content="Explore eight IT career paths. Search, filter and sort them, then view the details of each one.">
+
+  <!-- Shared styles first, then this page's styles -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="careers.css">
+
+  <!-- Theme script (same as index.html): prevents a white flash in dark mode -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("skillpath-theme");
+        if (!t && window.matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+<link rel="stylesheet" href="i18n.css"><script src="i18n.js"></script></head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== Shared navigation (same as index.html and about.html) ===== -->
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo" aria-label="SkillPath home">
+        <span class="logo-mark">S</span><span>SkillPath</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="careers.html" class="active" aria-current="page">Career Paths</a>
+        <a href="index.html#features">Features</a>
+        <a href="login.html">Login</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode">🌙</button>
+        <a href="register.html" class="btn btn-primary">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Page heading and introduction -->
+    <section class="hero cp-hero">
+      <div class="container">
+        <a href="dashboard.html" id="backToDash" class="btn btn-outline" style="margin-bottom:1rem;display:inline-block" hidden>&larr; Back to Dashboard</a>
+        <p class="cp-eyebrow">Career Paths</p>
+        <h1>Explore IT Careers That Could Fit You</h1>
+        <p class="cp-lead">
+          Browse eight common career paths for IT undergraduates. See what each role involves,
+          the technical skills it needs and the tools people use. These are general guides.
+          Try the Find My Skills activities to see which careers may suit you. You can explore all eight whatever the result.
+        </p>
+      </div>
+    </section>
+
+    <!-- Search, filter, sort and cards -->
+    <section class="section" id="explore">
+      <div class="container">
+
+        <div class="cp-controls">
+          <div class="cp-field cp-search">
+            <label for="careerSearch">Search careers</label>
+            <input type="search" id="careerSearch" placeholder="Search by career name" autocomplete="off">
+          </div>
+
+          <div class="cp-field">
+            <label for="categoryFilter">Category</label>
+            <select id="categoryFilter">
+              <option value="all">All categories</option>
+              <option value="Development">Development</option>
+              <option value="Design">Design</option>
+              <option value="Quality">Quality</option>
+              <option value="Data">Data</option>
+              <option value="Security">Security</option>
+              <option value="Infrastructure">Infrastructure</option>
+            </select>
+          </div>
+
+          <div class="cp-field">
+            <label for="sortSelect">Sort by</label>
+            <select id="sortSelect">
+              <option value="default">Default order</option>
+              <option value="az">Name (A to Z)</option>
+              <option value="za">Name (Z to A)</option>
+              <option value="skills">Most required skills</option>
+              <option value="category">Category</option>
+            </select>
+          </div>
+
+          <button class="btn btn-outline cp-reset" id="resetBtn" type="button">Reset</button>
+        </div>
+
+        <p class="cp-status" id="resultStatus" aria-live="polite"></p>
+
+        <!-- Cards are built by careers.js from the career list -->
+        <div class="cp-grid" id="careerGrid"></div>
+
+        <p class="cp-empty" id="emptyState" hidden>
+          No careers match your search. Try another name or reset the filters.
+        </p>
+      </div>
+    </section>
+
+    <!-- Call to action -->
+    <section class="section alt">
+      <div class="container cp-cta">
+        <h2>Not Sure Which One Fits You?</h2>
+        <p>
+          Create a profile and try the Find My Skills activities.
+          SkillPath will show what your work says about you and suggest careers to try first. You stay free to explore them all.
+        </p>
+        <a href="register.html" class="btn btn-primary">Get Started</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer (same as index.html) ===== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="logo logo-light"><span class="logo-mark">S</span><span>SkillPath</span></a>
+        <p>A personalized skill discovery and career guidance system for IT undergraduates.</p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="careers.html">Career Paths</a>
+        <a href="login.html">Login</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>Questions? Use the contact form in <a href="help.html">Help &amp; Support</a>.</p>
+        <p>University of Vavuniya, Sri Lanka</p>
+        <a href="help.html">Help</a>
+      </div>
+    </div>
+    <div class="container copyright">&copy; <span id="year">2026</span> SkillPath. All rights reserved.</div>
+  </footer>
+
+  <!-- Back-to-top button (script.js needs id="toTop") -->
+  <button class="to-top" id="toTop" aria-label="Back to top">&uarr;</button>
+
+  <script src="script.js"></script>
+  <!-- Shared career data (Stage 2A-1): load before the page script -->
+  <script src="data/shared-data.js"></script>
+  <script src="data/career-data.js"></script>
+  <script src="careers.js"></script>
+</body>
+</html>

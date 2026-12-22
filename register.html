@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration | SkillPath</title>
+  <meta name="description" content="Create your SkillPath student account to discover your skills and explore IT careers.">
+
+  <!-- Shared styles, then the login page styles (reused for the form look), then this page's styles -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="login.css">
+  <link rel="stylesheet" href="register.css">
+
+  <!-- Theme script (same as index.html): prevents a white flash in dark mode -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("skillpath-theme");
+        if (!t && window.matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+<link rel="stylesheet" href="i18n.css"><script src="i18n.js"></script></head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== Shared navigation ===== -->
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo" aria-label="SkillPath home">
+        <span class="logo-mark">S</span><span>SkillPath</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="careers.html">Career Paths</a>
+        <a href="index.html#features">Features</a>
+        <a href="login.html">Login</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode">🌙</button>
+        <a href="register.html" class="btn btn-primary" aria-current="page">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="auth reg">
+    <div class="container auth-wrap reg-wrap">
+
+      <!-- Left: brand panel -->
+      <aside class="auth-brand" aria-label="About SkillPath">
+        <a href="index.html" class="logo logo-light auth-logo"><span class="logo-mark">S</span><span>SkillPath</span></a>
+        <h2>Start your career journey</h2>
+        <p>Create a free student account to discover your strengths and find the IT careers that suit you.</p>
+        <ul class="auth-points">
+          <li>Try skill discovery activities</li>
+          <li>Get career suggestions made for you</li>
+          <li>See which skills to build next</li>
+        </ul>
+      </aside>
+
+      <!-- Right: registration form -->
+      <section class="auth-card" aria-labelledby="regTitle">
+        <a href="index.html" class="auth-back">&larr; Back to Home</a>
+
+        <div class="auth-head">
+          <span class="logo-mark auth-mark" aria-hidden="true">S</span>
+          <h1 id="regTitle">Create Your Account</h1>
+          <p>Fill in your details below. All fields are required.</p>
+        </div>
+
+        <div class="form-alert" id="formAlert" role="status" aria-live="polite" hidden></div>
+
+        <form id="registerForm" novalidate>
+          <div class="form-grid">
+
+            <div class="form-group span-2">
+              <label for="fullName">Full name</label>
+              <input type="text" id="fullName" name="fullName" placeholder="e.g. Domiya Mayilalakan" autocomplete="name" required>
+              <p class="field-error" id="fullNameError"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="studentId">Student ID</label>
+              <input type="text" id="studentId" name="studentId" placeholder="e.g. 2021ICT001" autocomplete="off" required>
+              <p class="field-error" id="studentIdError"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="email">University email</label>
+              <input type="email" id="email" name="email" placeholder="you@university.ac.lk" autocomplete="email" required>
+              <p class="field-error" id="emailError"></p>
+            </div>
+
+            <div class="form-group span-2">
+              <label for="university">University name</label>
+              <input type="text" id="university" name="university" placeholder="e.g. University of Vavuniya" autocomplete="organization" required>
+              <p class="field-error" id="universityError"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="degree">Degree programme</label>
+              <select id="degree" name="degree" required>
+                <option value="">Select your programme</option>
+                <option>BSc in Information Technology</option>
+                <option>BSc in Computer Science</option>
+                <option>BSc in Software Engineering</option>
+                <option>BSc in Information Systems</option>
+                <option>BSc in Data Science</option>
+                <option>BSc in Cyber Security</option>
+                <option>Other IT-related programme</option>
+              </select>
+              <p class="field-error" id="degreeError"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="academicYear">Academic year</label>
+              <select id="academicYear" name="academicYear" required>
+                <option value="">Select your year</option>
+                <option>Year 1</option>
+                <option>Year 2</option>
+                <option>Year 3</option>
+                <option>Year 4</option>
+              </select>
+              <p class="field-error" id="academicYearError"></p>
+            </div>
+
+            <div class="form-group span-2">
+              <label for="password">Password</label>
+              <div class="password-wrap">
+                <input type="password" id="password" name="password" placeholder="Create a password" autocomplete="new-password" aria-describedby="strengthText" required>
+                <button type="button" class="toggle-pass" data-target="password" aria-label="Show password" aria-pressed="false">Show</button>
+              </div>
+              <div class="strength" aria-hidden="true">
+                <span class="strength-bar" id="strengthBar"></span>
+              </div>
+              <p class="strength-text" id="strengthText" aria-live="polite">Use 8 or more characters with letters, numbers and symbols.</p>
+              <p class="field-error" id="passwordError"></p>
+            </div>
+
+            <div class="form-group span-2">
+              <label for="confirm">Confirm password</label>
+              <div class="password-wrap">
+                <input type="password" id="confirm" name="confirm" placeholder="Re-enter your password" autocomplete="new-password" required>
+                <button type="button" class="toggle-pass" data-target="confirm" aria-label="Show password" aria-pressed="false">Show</button>
+              </div>
+              <p class="field-error" id="confirmError"></p>
+            </div>
+
+          </div>
+
+          <div class="form-group terms">
+            <label class="check" for="terms">
+              <input type="checkbox" id="terms" name="terms" required>
+              <span>I agree to the <a href="terms.html" class="link">Terms and Conditions</a> and <a href="privacy.html" class="link">Privacy Policy</a>.</span>
+            </label>
+            <p class="field-error" id="termsError"></p>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+        </form>
+
+        <p class="auth-switch">Already have an account? <a href="login.html" class="link">Log in</a></p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="logo logo-light"><span class="logo-mark">S</span><span>SkillPath</span></a>
+        <p>A personalized skill discovery and career guidance system for IT undergraduates.</p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="careers.html">Career Paths</a>
+        <a href="login.html">Login</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>Questions? Use the contact form in <a href="help.html">Help &amp; Support</a>.</p>
+        <p>University of Vavuniya, Sri Lanka</p>
+        <a href="help.html">Help</a>
+      </div>
+    </div>
+    <div class="container copyright">&copy; <span id="year">2026</span> SkillPath. All rights reserved.</div>
+  </footer>
+
+  <!-- Back-to-top button (script.js needs id="toTop") -->
+  <button class="to-top" id="toTop" aria-label="Back to top">&uarr;</button>
+
+  <script src="script.js"></script>
+  <script src="register.js"></script>
+</body>
+</html>

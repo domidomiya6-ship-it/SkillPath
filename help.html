@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help &amp; Support | SkillPath</title>
+  <meta name="description" content="Guides, answers to common questions and a contact form for SkillPath students.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="edit-profile.css">
+  <link rel="stylesheet" href="help.css">
+  <script src="sync.js"></script>
+<script>
+    (function () {
+      try {
+        var t = localStorage.getItem("skillpath-theme");
+        if (!t && window.matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+<link rel="stylesheet" href="i18n.css"><script src="i18n.js"></script></head>
+<body class="ep">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="ep-overlay" id="overlay"></div>
+
+  <!-- ===== Sidebar (same links as the other dashboard pages; Help & Support is active) ===== -->
+  <aside class="ep-side" id="sidebar" aria-label="Dashboard navigation">
+    <a href="dashboard.html" class="logo logo-light ep-logo" aria-label="SkillPath dashboard"><span class="logo-mark">S</span><span>SkillPath</span></a>
+    <nav class="ep-nav">
+      <a href="dashboard.html"><span aria-hidden="true">🏠</span>Dashboard</a>
+      <p class="ep-nav-head">Stage 1 · Discover yourself</p>
+      <a href="discover-skills.html"><span aria-hidden="true">✅</span>Find My Skills</a>
+      <p class="ep-nav-head">Stage 2 · Discover careers</p>
+      <a href="recommendations.html"><span aria-hidden="true">🧭</span>My Career Matches</a>
+      <a href="careers.html"><span aria-hidden="true">📚</span>Explore All Careers (optional)</a>
+      <p class="ep-nav-head">Stage 3 · Develop yourself</p>
+      <a href="roadmap.html"><span aria-hidden="true">🗺️</span>Learn Roadmap</a>
+      <a href="assignments.html"><span aria-hidden="true">✏️</span>Practice Projects</a>
+      <p class="ep-nav-head">Account</p>
+      <a href="profile.html"><span aria-hidden="true">👤</span>My Profile</a>
+      <a href="settings.html"><span aria-hidden="true">⚙️</span>Settings</a>
+      <a href="help.html" class="active" aria-current="page"><span aria-hidden="true">❓</span>Help &amp; Support</a>
+    </nav>
+    <a href="login.html" class="ep-logout"><span aria-hidden="true">🚪</span>Logout</a>
+  </aside>
+
+  <div class="ep-main">
+    <!-- ===== Top navigation ===== -->
+    <header class="ep-top">
+      <button class="ep-icon" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+      <h1 class="ep-title">Help &amp; Support</h1>
+      <div class="ep-top-right">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">🌙</button>
+        <a href="profile.html" class="chip-user" aria-label="My profile"><span class="mini-av" id="topAv" aria-hidden="true">S</span><span id="topName">Student</span></a>
+      </div>
+    </header>
+
+    <main id="main" class="ep-content">
+      <section class="hhero">
+        <div>
+          <h2>Welcome to Help &amp; Support</h2>
+          <p>Find step-by-step guides, quick answers and a way to contact the SkillPath team.</p>
+        </div>
+        <a href="dashboard.html" class="btn btn-light btn-sm">&larr; Back to Dashboard</a>
+        <form class="search" role="search" id="searchForm" onsubmit="return false">
+          <label for="helpSearch" class="sr">Search help</label>
+          <input type="search" id="helpSearch" placeholder="Search help, e.g. password, activities, roadmap" autocomplete="off">
+        </form>
+        <p class="count" id="searchCount" aria-live="polite"></p>
+      </section>
+
+      <section id="topicsSection" aria-labelledby="hTopics">
+        <h2 id="hTopics">Browse help topics</h2>
+        <div class="topics" id="topicCards"></div>
+      </section>
+
+      <section class="panel" id="guidesSection" aria-labelledby="hGuides">
+        <div class="head-row"><h2 id="hGuides">Step-by-step guides</h2><button type="button" class="btn btn-quiet btn-sm" data-toggle-all="guides">Expand all</button></div>
+        <div class="acc" id="guideList"></div>
+      </section>
+
+      <section class="panel" id="faqSection" aria-labelledby="hFaq">
+        <div class="head-row"><h2 id="hFaq">Frequently asked questions</h2><button type="button" class="btn btn-quiet btn-sm" data-toggle-all="faq">Expand all</button></div>
+        <div class="acc" id="faqList"></div>
+      </section>
+
+      <p class="empty-all" id="noResults" hidden>No help topics match your search. Try a different word, or <a class="link" href="#contact">contact support</a>.</p>
+
+      <section class="panel" id="contact" aria-labelledby="hContact">
+        <h2 id="hContact">Contact support</h2>
+        <div class="contact-grid">
+          <form id="contactForm" novalidate>
+            <div class="alert" id="formAlert" role="alert" hidden></div>
+            <div class="grid">
+              <div class="fg"><label for="cName">Your name</label><input type="text" id="cName" autocomplete="name"><p class="err" id="cNameError"></p></div>
+              <div class="fg"><label for="cEmail">Email address</label><input type="email" id="cEmail" autocomplete="email"><p class="err" id="cEmailError"></p></div>
+              <div class="fg"><label for="cTopic">Topic</label>
+                <select id="cTopic"><option value="">Choose a topic</option><option>Registration and login</option><option>Find My Skills activities</option><option>IT Knowledge Check</option><option>Career suggestions</option><option>Roadmap or practice projects</option><option>Something else</option></select>
+                <p class="err" id="cTopicError"></p></div>
+              <div class="fg"><label for="cSubject">Subject</label><input type="text" id="cSubject" maxlength="80"><p class="err" id="cSubjectError"></p></div>
+              <div class="fg span"><label for="cMessage">Message</label><textarea id="cMessage" rows="5" maxlength="1000" placeholder="Tell us what happened and what you expected."></textarea>
+                <div class="msg-foot"><p class="err" id="cMessageError"></p><small id="charCount">0 / 1000</small></div></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Send message</button>
+          </form>
+          <aside class="contact-card">
+            <h3>Other ways to reach us</h3>
+            <p><b>Email</b><br>support@skillpath.example <small>(placeholder address)</small></p>
+            <p><b>Replies</b><br>This is a preview, so messages are not sent and there is no real reply time yet.</p>
+            <p><b>Before you write</b><br>Check the guides and FAQs above. Many questions are answered there.</p>
+          </aside>
+        </div>
+      </section>
+
+      <div class="back-row"><a href="dashboard.html" class="btn btn-outline btn-sm">&larr; Back to Dashboard</a></div>
+    </main>
+  </div>
+
+  <script src="help.js"></script>
+<script src="profile-chip.js"></script>
+</body>
+</html>

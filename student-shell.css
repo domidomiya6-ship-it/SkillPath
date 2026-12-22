@@ -1,0 +1,81 @@
+/* ==========================================================
+   SkillPath – shared student dashboard shell
+   Sidebar + top navigation, reused by every dashboard page
+   (profile.html, dashboard.html, results.html ...)
+   Loads after style.css and uses its design tokens.
+   ========================================================== */
+.dash { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+.dash-main { min-width: 0; }
+
+/* ---------- Sidebar ---------- */
+.sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; padding: 1.2rem .9rem; background: var(--navy); z-index: 60; }
+.sidebar .logo { padding: .3rem .6rem 1.4rem; }
+.side-nav { display: grid; gap: .2rem; }
+.side-nav a { display: flex; align-items: center; gap: .75rem; padding: .7rem .8rem; border-radius: 10px; color: #C7D2FE; font-weight: 500; transition: background .2s, color .2s; }
+.side-nav a:hover { background: rgba(255, 255, 255, .09); color: #fff; }
+.side-nav a.active { background: var(--purple); color: #fff; }
+.side-nav .ico { width: 22px; text-align: center; }
+.side-foot { margin-top: auto; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, .14); }
+
+/* ---------- Top navigation ---------- */
+.topbar { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 1rem; min-height: 68px; padding: 0 1.5rem; background: var(--white); border-bottom: 1px solid var(--border); }
+.top-title { margin: 0; font-size: 1.25rem; flex: 1; }
+.side-toggle { display: none; width: 40px; height: 40px; border: 1px solid var(--border); border-radius: 10px; background: none; color: var(--navy); font-size: 1.2rem; cursor: pointer; }
+.user-chip { display: flex; align-items: center; gap: .6rem; padding: .3rem .8rem .3rem .3rem; border: 1px solid var(--border); border-radius: 999px; font-weight: 600; font-size: .95rem; }
+.mini-avatar { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--navy), var(--purple)); background-size: cover; background-position: center; color: #fff; font-size: .85rem; font-weight: 700; }
+.scrim { display: none; }
+
+/* ---------- Dark mode ---------- */
+[data-theme="dark"] .sidebar { background: #0A1330; }
+[data-theme="dark"] .topbar { background: #111A2E; }
+[data-theme="dark"] .side-toggle { color: #F1F5F9; }
+
+/* ---------- Responsive: sidebar becomes a slide-in drawer ---------- */
+@media (max-width: 900px) {
+  .dash { grid-template-columns: 1fr; }
+  .sidebar { position: fixed; left: 0; top: 0; width: 270px; transform: translateX(-100%); transition: transform .25s; }
+  .sidebar.open { transform: none; }
+  .scrim.show { display: block; position: fixed; inset: 0; z-index: 55; background: rgba(15, 23, 42, .55); }
+  .side-toggle { display: grid; place-items: center; }
+  .topbar { padding: 0 1rem; }
+  .user-name { display: none; }
+  .user-chip { padding: .3rem; }
+}
+@media (prefers-reduced-motion: reduce) { .sidebar { transition: none; } }
+
+/* Sidebar group titles (Stage 1, 2, 3) and small notes such as "sample data" */
+.side-nav .side-heading { margin: 1.1rem 0 .2rem; padding: 0 .8rem; font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #A5B4FC; }
+.side-nav .side-tag { margin-left: auto; padding: .1rem .45rem; border-radius: 999px; background: rgba(255, 255, 255, .14); color: #E0E7FF; font-size: .64rem; font-weight: 700; white-space: nowrap; }
+
+
+/* ---------- Guided route (4-step strip + "What to do next" card) ---------- */
+.flow-strip { margin: 0 0 1.25rem; padding: 1rem 1.1rem; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.flow-strip-title { margin: 0 0 .75rem; font-size: .92rem; color: var(--muted); }
+.flow-strip-title strong { color: var(--text); }
+.flow-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; }
+.flow-step a { display: flex; gap: .6rem; align-items: flex-start; height: 100%; padding: .65rem .7rem; border: 1px solid var(--border); border-radius: 12px; color: var(--text); text-decoration: none; }
+.flow-step a:hover { border-color: var(--purple); }
+.flow-num { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--border); color: var(--text); font-weight: 800; font-size: .85rem; }
+.flow-text { display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
+.flow-text b { font-size: .92rem; }
+.flow-text small { color: var(--muted); font-size: .76rem; line-height: 1.35; }
+.flow-step.current a { border-color: var(--purple); background: rgba(124, 58, 237, .08); }
+.flow-step.current .flow-num { background: var(--purple); color: #fff; }
+.flow-step.done .flow-num { background: #16A34A; color: #fff; }
+.flow-next { margin: 2rem 0 1rem; padding: 1.4rem 1.5rem; background: var(--white); border: 2px solid var(--purple); border-radius: var(--radius); box-shadow: var(--shadow); }
+.flow-kicker { font-size: .72rem; font-weight: 800; letter-spacing: .06em; color: var(--purple); }
+.flow-next h2 { margin: .3rem 0 .6rem; font-size: 1.3rem; }
+.flow-next p { color: var(--muted); }
+.flow-check { list-style: none; margin: .5rem 0 1rem; padding: 0; display: grid; gap: .4rem; }
+.flow-check li { display: flex; gap: .6rem; color: var(--text); }
+.flow-check li span { width: 1.2rem; text-align: center; font-weight: 800; color: var(--muted); }
+.flow-check li.ok span { color: #16A34A; }
+.flow-check em { color: var(--muted); font-style: normal; font-size: .9rem; }
+.flow-actions { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; margin-top: .8rem; }
+.flow-primary { display: inline-block; padding: .8rem 1.3rem; border-radius: 999px; background: linear-gradient(135deg, var(--navy), var(--purple)); color: #fff; font-weight: 700; text-decoration: none; }
+.flow-primary:hover { filter: brightness(1.1); }
+.flow-secondary { color: var(--purple); font-weight: 600; text-decoration: none; }
+.flow-hint { margin: .8rem 0 0; font-size: .88rem; }
+[data-theme="dark"] .flow-strip, [data-theme="dark"] .flow-next { background: #111A2E; }
+@media (max-width: 900px) { .flow-steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .flow-steps { grid-template-columns: 1fr; } }

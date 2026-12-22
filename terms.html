@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms and Conditions – SkillPath</title><meta name="description" content="Draft terms and conditions for the SkillPath student project.">
+  <link rel="stylesheet" href="style.css">
+  <!-- Apply saved theme before the page paints (prevents a white flash) -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("skillpath-theme");
+        if (!t && window.matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+<link rel="stylesheet" href="i18n.css"><script src="i18n.js"></script></head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== Navigation ===== -->
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo" aria-label="SkillPath home">
+        <span class="logo-mark">S</span><span>SkillPath</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="careers.html">Career Paths</a>
+        <a href="index.html#features">Features</a>
+        <a href="login.html">Login</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode">&#127769;</button>
+        <a href="register.html" class="btn btn-primary">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="section"><div class="container narrow">
+<h1>Terms and Conditions</h1>
+<p class="lead">Draft for the SkillPath university project. It has not been reviewed by a lawyer.</p>
+<h2>1. What SkillPath is</h2><p>SkillPath is a student project at the University of Vavuniya that helps IT undergraduates discover their skills and explore IT careers. It gives guidance only. It does not give grades, certificates or job guarantees.</p>
+<h2>2. Your use</h2><p>Use SkillPath honestly and for your own learning. Do not enter other people's personal details. Your results are provisional and you remain free to explore every career.</p>
+<h2>3. Current version</h2><p>This version connects registration, login and saved progress to the SkillPath server when it is running. When the server is offline, pages keep showing saved data from your own browser. Some features (such as contact support) are still previews.</p>
+<h2>4. Changes</h2><p>These terms may change as the project grows. The final version will be reviewed before real students are asked to use SkillPath.</p>
+<p><a href="register.html" class="btn btn-outline">Back to registration</a></p>
+</div></section>
+</main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="logo logo-light"><span class="logo-mark">S</span><span>SkillPath</span></a>
+        <p>A personalized skill discovery and career guidance system for IT undergraduates.</p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="careers.html">Career Paths</a>
+        <a href="login.html">Login</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>Questions? Use the contact form in <a href="help.html">Help &amp; Support</a>.</p>
+        <p>University of Vavuniya, Sri Lanka</p>
+        <a href="help.html">Help</a>
+      </div>
+    </div>
+    <div class="container copyright">&copy; <span id="year">2026</span> SkillPath. All rights reserved.</div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top">&uarr;</button>
+  <script src="script.js"></script>
+</body>
+</html>

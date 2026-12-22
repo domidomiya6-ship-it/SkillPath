@@ -1,0 +1,60 @@
+/* SkillPath – Career details (loads after style.css) */
+.cd-hero { padding: 2rem 0 2.4rem; background: linear-gradient(180deg, #EEF2FF, var(--bg)); }
+.crumbs { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1.2rem; font-size: .9rem; color: var(--muted); }
+.crumbs a { color: var(--purple); font-weight: 600; }
+.hero-row { display: flex; gap: 1.4rem; align-items: flex-start; }
+.hero-icon { display: grid; place-items: center; flex-shrink: 0; width: 84px; height: 84px; border-radius: 20px; font-size: 2.4rem; background: linear-gradient(135deg, #EDE9FE, #DBEAFE); }
+.cat-tag { display: inline-block; margin-bottom: .5rem; padding: .2rem .8rem; border-radius: 999px; background: #EDE9FE; color: var(--purple); font-size: .82rem; font-weight: 700; }
+.hero-row h1 { margin-bottom: .5rem; }
+.hero-row p { max-width: 44rem; margin-bottom: 1.2rem; }
+.hero-actions { display: flex; gap: .7rem; flex-wrap: wrap; }
+
+.cd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.info-card { padding: 1.4rem; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.info-card.wide { grid-column: 1 / -1; }
+.info-card h2 { display: flex; align-items: center; gap: .6rem; margin-bottom: 1rem; font-size: 1.15rem; }
+.info-card h2 .ico { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #EDE9FE; font-size: 1rem; }
+.info-card p { margin: 0; }
+
+.ticks, .topics, .steps, .links { list-style: none; margin: 0; padding: 0; display: grid; gap: .65rem; }
+.ticks li, .topics li { position: relative; padding-left: 1.7rem; color: var(--text); }
+.ticks li::before { content: "\2713"; position: absolute; left: 0; color: var(--purple); font-weight: 700; }
+.topics li::before { content: "\25B8"; position: absolute; left: .2rem; color: var(--blue); font-weight: 700; }
+
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip { padding: .35rem .85rem; border-radius: 999px; font-size: .88rem; font-weight: 600; background: #EDE9FE; color: #5B21B6; }
+.chip.blue { background: #DBEAFE; color: #1D4ED8; }
+.chip.green { background: #DCFCE7; color: #15803D; }
+a.chip:hover { background: var(--purple); color: var(--white); }
+
+.res-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.res { display: block; padding: 1rem; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); transition: transform .2s, border-color .2s; }
+.res:hover { transform: translateY(-3px); border-color: var(--purple); }
+.res b { display: block; margin-bottom: .25rem; color: var(--navy); }
+.res span { font-size: .88rem; color: var(--muted); }
+.res small { display: block; margin-top: .5rem; color: var(--purple); font-weight: 600; }
+
+.steps { counter-reset: s; }
+.steps li { position: relative; padding-left: 2.4rem; color: var(--text); }
+.steps li::before { counter-increment: s; content: counter(s); position: absolute; left: 0; top: -1px; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--purple); color: var(--white); font-size: .8rem; font-weight: 700; }
+
+.cd-missing { text-align: center; padding: 2rem 1rem; }
+.cd-missing .chips { justify-content: center; margin-top: 1rem; }
+.cd-missing[hidden], .cd-grid[hidden] { display: none; }
+
+@media (max-width: 860px) { .cd-grid { grid-template-columns: 1fr; } .res-grid { grid-template-columns: 1fr; } }
+/* Student sidebar (Stage 1B-2): the 260px sidebar shows above 900px, so the content is narrower.
+   Use the same tablet layout as the 860px rule above until the content area is wide enough again. */
+@media (min-width: 901px) and (max-width: 1120px) { .cd-grid { grid-template-columns: 1fr; } .res-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .hero-row { flex-direction: column; } .hero-actions .btn { width: 100%; text-align: center; } }
+
+[data-theme="dark"] .cd-hero { background: linear-gradient(180deg, #14213D, var(--bg)); }
+[data-theme="dark"] .info-card { background: #111A2E; }
+[data-theme="dark"] .res { background: #0B1120; }
+[data-theme="dark"] .res b { color: #F1F5F9; }
+[data-theme="dark"] .hero-icon, [data-theme="dark"] .info-card h2 .ico, [data-theme="dark"] .cat-tag { background: #2E1B5E; }
+[data-theme="dark"] .cat-tag, [data-theme="dark"] .crumbs a, [data-theme="dark"] .res small { color: #C4B5FD; }
+[data-theme="dark"] .chip { background: #2E1B5E; color: #DDD6FE; }
+[data-theme="dark"] .chip.blue { background: #172A55; color: #BFDBFE; }
+[data-theme="dark"] .chip.green { background: #12301F; color: #BBF7D0; }
+[data-theme="dark"] .btn-outline { border-color: #C7D2FE; color: #C7D2FE; }

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About SkillPath – Skill Discovery and Career Guidance</title>
+  <meta name="description" content="Learn why SkillPath exists, what it aims to do, and how it helps IT undergraduates choose a career.">
+  <!-- Shared styles first, then page-specific styles -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="about.css">
+  <!-- Apply saved theme before the page paints (prevents a white flash) -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("skillpath-theme");
+        if (!t && window.matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+<link rel="stylesheet" href="i18n.css"><script src="i18n.js"></script></head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== Shared navigation ===== -->
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo" aria-label="SkillPath home">
+        <span class="logo-mark">S</span><span>SkillPath</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active" aria-current="page">About</a>
+        <a href="careers.html">Career Paths</a>
+        <a href="index.html#features">Features</a>
+        <a href="login.html">Login</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode">&#127769;</button>
+        <a href="register.html" class="btn btn-primary">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== 1. Introduction and mission ===== -->
+    <section class="hero page-hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <h1>Helping IT students discover what they are capable of</h1>
+          <p>SkillPath is a personalized skill discovery and career guidance system for IT undergraduates. Students try practical activities first, understand their abilities, explore every IT career and then follow a plan for what to learn next.</p>
+          <div class="mission card">
+            <h2>Our mission</h2>
+            <p>To help every IT undergraduate discover their potential before choosing a career, and build confidence through a simple, honest learning roadmap.</p>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 400 320">
+            <rect x="10" y="10" width="380" height="300" rx="24" fill="#fff" stroke="#E2E8F0"/>
+            <circle cx="200" cy="160" r="62" fill="#EDE9FE" stroke="#7C3AED" stroke-width="3"/>
+            <path d="M200 112l16 52-16 8-16-8z" fill="#7C3AED"/>
+            <path d="M200 208l-16-52 16-8 16 8z" fill="#172554"/>
+            <circle cx="200" cy="160" r="6" fill="#fff"/>
+            <rect x="48" y="52" width="104" height="38" rx="19" fill="#3B82F6"/>
+            <text x="100" y="76" text-anchor="middle" font-size="14" fill="#fff">Try</text>
+            <rect x="248" y="52" width="104" height="38" rx="19" fill="#7C3AED"/>
+            <text x="300" y="76" text-anchor="middle" font-size="14" fill="#fff">Understand</text>
+            <rect x="140" y="248" width="120" height="38" rx="19" fill="#172554"/>
+            <text x="200" y="272" text-anchor="middle" font-size="14" fill="#fff">Grow</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2. Problem statement ===== -->
+    <section class="section" id="problem">
+      <div class="container">
+        <h2>Why IT students need career guidance</h2>
+        <p class="lead">IT covers many different careers. Choosing an IT degree does not tell you which one suits you.</p>
+        <div class="grid grid-3">
+          <article class="card"><span class="icon" aria-hidden="true">?</span><h3>Too many choices</h3><p>Software development, testing, design, data, security and networking all look different. Students often pick without knowing the differences.</p></article>
+          <article class="card"><span class="icon" aria-hidden="true">&#9638;</span><h3>Unclear strengths</h3><p>Many students are unsure what they are good at. Some have abilities they have never found because they have never tried different IT activities.</p></article>
+          <article class="card"><span class="icon" aria-hidden="true">&#8594;</span><h3>No clear next step</h3><p>Even after choosing a direction, it is hard to know what to learn first, and in what order.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3. Vision and objectives ===== -->
+    <section class="section alt" id="vision">
+      <div class="container two-col">
+        <div>
+          <h2>Our vision</h2>
+          <p>Students should discover what they are capable of before deciding what they want to become.</p>
+        </div>
+        <div>
+          <h2>Project objectives</h2>
+          <ul class="checklist">
+            <li><strong>Discover yourself:</strong> find your skills, strengths and interests through guided questions and practical activities.</li>
+            <li><strong>Discover careers:</strong> understand the IT careers and why each one may suit you, while staying free to explore all of them.</li>
+            <li><strong>Develop yourself:</strong> follow learning roadmaps, finish practice projects and prepare for internships and jobs.</li>
+            <li>Give lecturers and advisors a clearer view to support students.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4. How SkillPath helps ===== -->
+    <section class="section" id="helps">
+      <div class="container">
+        <h2>How SkillPath helps you</h2>
+        <div class="grid grid-3">
+          <article class="card"><span class="icon" aria-hidden="true">&#10003;</span><h3>Try</h3><p>Do short, practical activities and simple questions. There are no wrong answers and nothing is graded.</p></article>
+          <article class="card"><span class="icon" aria-hidden="true">&#9636;</span><h3>Understand</h3><p>See what your own work shows, and why certain careers may suit you. Every career stays open.</p></article>
+          <article class="card"><span class="icon" aria-hidden="true">&#8635;</span><h3>Grow</h3><p>Follow a roadmap and practice projects for the career you choose to explore.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5. The two assessments (tabs) ===== -->
+    <section class="section alt" id="assessments">
+      <div class="container narrow">
+        <h2>How you discover your skills</h2>
+        <div class="tabs" role="tablist" aria-label="Discovery types">
+          <button class="tab active" role="tab" id="tab-skill" aria-selected="true" aria-controls="panel-skill">Practical activities</button>
+          <button class="tab" role="tab" id="tab-interest" aria-selected="false" aria-controls="panel-interest" tabindex="-1">Knowledge &amp; interests</button>
+        </div>
+        <div class="tab-panel card" role="tabpanel" id="panel-skill" aria-labelledby="tab-skill">
+          <h3>What it measures</h3>
+          <p>What you can actually do. Each career has five short activity types: self-assessment, practical challenges, real-world tasks, previous experience and projects, and interest and work preferences.</p>
+          <h3>What you get</h3>
+          <p>Written evidence of your work, and a Skill Evaluation that shows what to try next. It is guidance, not a grade.</p>
+        </div>
+        <div class="tab-panel card" role="tabpanel" id="panel-interest" aria-labelledby="tab-interest" hidden>
+          <h3>What it measures</h3>
+          <p>The IT concepts you recognise (IT Knowledge Check) and the kinds of work you enjoy, such as building, testing, designing, analysing data or protecting systems.</p>
+          <h3>What you get</h3>
+          <p>Careers to try first. A suggestion never limits you. You can explore all eight careers.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 6. Benefits ===== -->
+    <section class="section" id="benefits">
+      <div class="container">
+        <h2>Benefits for IT undergraduates</h2>
+        <div class="grid grid-3">
+          <article class="card"><h3>Clarity</h3><p>Understand what each IT career involves and which ones may fit you.</p></article>
+          <article class="card"><h3>Self-awareness</h3><p>Know your strengths and the areas to improve.</p></article>
+          <article class="card"><h3>Focused learning</h3><p>Spend your study time on skills that matter for your chosen career.</p></article>
+          <article class="card"><h3>Confidence</h3><p>Make career decisions based on your own results.</p></article>
+          <article class="card"><h3>Better preparation</h3><p>Plan for internships and jobs with a clear skill target.</p></article>
+          <article class="card"><h3>All in one place</h3><p>Discovery, career exploration, roadmaps and practice projects live in one platform.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 7. Development approach (accordion) ===== -->
+    <section class="section alt" id="approach">
+      <div class="container narrow">
+        <h2>Our platform development approach</h2>
+        <p class="lead">SkillPath is built step by step as a university Software Engineering project.</p>
+        <div class="accordion">
+          <div class="acc-item">
+            <h3><button class="acc-btn" aria-expanded="true" aria-controls="acc-1">Student-centred design</button></h3>
+            <div class="acc-panel" id="acc-1"><p>The interface is designed for IT undergraduates first, with a consistent layout, light and dark modes, and support for mobile devices.</p></div>
+          </div>
+          <div class="acc-item">
+            <h3><button class="acc-btn" aria-expanded="false" aria-controls="acc-2">Front end first</button></h3>
+            <div class="acc-panel" id="acc-2" hidden><p>The pages are built with HTML, CSS and JavaScript first, so the design can be reviewed before any back-end work begins.</p></div>
+          </div>
+          <div class="acc-item">
+            <h3><button class="acc-btn" aria-expanded="false" aria-controls="acc-3">Back end and database</button></h3>
+            <div class="acc-panel" id="acc-3" hidden><p>The server side is planned with Node.js and Express.js, with a MySQL database to store profiles and discovery results.</p></div>
+          </div>
+          <div class="acc-item">
+            <h3><button class="acc-btn" aria-expanded="false" aria-controls="acc-4">Testing and student feedback</button></h3>
+            <div class="acc-panel" id="acc-4" hidden><p>The system will be tested and checked with real students, so the recommendations are reviewed before they are trusted.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 8. Call to action ===== -->
+    <section class="cta">
+      <div class="container">
+        <h2>Ready to find your path?</h2>
+        <p>Start with a few simple questions and try your first activity.</p>
+        <a href="register.html" class="btn btn-light">Get Started</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Shared footer ===== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="logo logo-light"><span class="logo-mark">S</span><span>SkillPath</span></a>
+        <p>A personalized skill discovery and career guidance system for IT undergraduates.</p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="careers.html">Career Paths</a>
+        <a href="login.html">Login</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>Questions? Use the contact form in <a href="help.html">Help &amp; Support</a>.</p>
+        <p>University of Vavuniya, Sri Lanka</p>
+        <a href="help.html">Help</a>
+      </div>
+    </div>
+    <div class="container copyright">&copy; <span id="year">2026</span> SkillPath. All rights reserved.</div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top">&uarr;</button>
+  <!-- Shared script (menu, theme, back-to-top), then page script -->
+  <script src="script.js"></script>
+  <script src="about.js"></script>
+</body>
+</html>

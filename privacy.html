@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy – SkillPath</title><meta name="description" content="Draft privacy policy for the SkillPath student project.">
+  <link rel="stylesheet" href="style.css">
+  <!-- Apply saved theme before the page paints (prevents a white flash) -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("skillpath-theme");
+        if (!t && window.matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+<link rel="stylesheet" href="i18n.css"><script src="i18n.js"></script></head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== Navigation ===== -->
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo" aria-label="SkillPath home">
+        <span class="logo-mark">S</span><span>SkillPath</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="careers.html">Career Paths</a>
+        <a href="index.html#features">Features</a>
+        <a href="login.html">Login</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode">&#127769;</button>
+        <a href="register.html" class="btn btn-primary">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="section"><div class="container narrow">
+<h1>Privacy Policy</h1>
+<p class="lead">Draft for the SkillPath university project. It has not been reviewed by a lawyer.</p>
+<h2>What is stored now</h2><p>Your theme choice, starter answers, activity notes, Knowledge Check answers, profile details and roadmap progress are saved in your browser (localStorage), and synced with the SkillPath database when the server is running.</p>
+<h2>What may be stored later</h2><p>As the project develops, additional privacy controls and policy details will be added and reviewed.</p>
+<h2>Your control</h2><p>You can clear your saved browser data at any time, or delete your account from Settings when the server is running. Your results are guidance only.</p>
+<h2>Contact</h2><p>Questions: see the contact details in the page footer.</p>
+<p><a href="settings.html" class="btn btn-outline">Back</a></p>
+</div></section>
+</main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="logo logo-light"><span class="logo-mark">S</span><span>SkillPath</span></a>
+        <p>A personalized skill discovery and career guidance system for IT undergraduates.</p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="careers.html">Career Paths</a>
+        <a href="login.html">Login</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>Questions? Use the contact form in <a href="help.html">Help &amp; Support</a>.</p>
+        <p>University of Vavuniya, Sri Lanka</p>
+        <a href="help.html">Help</a>
+      </div>
+    </div>
+    <div class="container copyright">&copy; <span id="year">2026</span> SkillPath. All rights reserved.</div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top">&uarr;</button>
+  <script src="script.js"></script>
+</body>
+</html>

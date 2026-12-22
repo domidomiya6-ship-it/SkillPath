@@ -1,0 +1,6 @@
+{
+  "name": "SkillPath",
+  "description": "A web-based career guidance and skill development platform for IT undergraduates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

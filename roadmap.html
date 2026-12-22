@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning Roadmap | SkillPath</title>
+  <meta name="description" content="A step-by-step learning roadmap for your target IT career: study plan, basic concepts and AI integration.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="student-shell.css">
+  <link rel="stylesheet" href="roadmap.css">
+  <script src="sync.js"></script>
+<script>
+    (function () {
+      try {
+        var t = localStorage.getItem("skillpath-theme");
+        if (!t && window.matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+<link rel="stylesheet" href="i18n.css"><script src="i18n.js"></script></head>
+<body data-page="roadmap.html">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="dash">
+
+  <!-- ===== Shared student sidebar (the menu links are drawn by student-shell.js from one list; set data-page on <body>). ===== -->
+  <aside class="sidebar" id="sidebar" aria-label="Student sidebar">
+    <a href="dashboard.html" class="logo logo-light"><span class="logo-mark">S</span><span>SkillPath</span></a>
+    <nav class="side-nav" aria-label="Student dashboard" data-side-menu="main"></nav>
+    <nav class="side-nav side-foot" aria-label="Account" data-side-menu="account"></nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <div class="dash-main">
+    <!-- ===== Shared top navigation ===== -->
+    <header class="topbar">
+      <button class="side-toggle" id="sideToggle" aria-label="Open sidebar" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <p class="top-title">Learning Roadmap</p>
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode">&#127769;</button>
+      <a href="profile.html" class="user-chip" aria-label="My profile">
+        <span class="mini-avatar" aria-hidden="true">S</span>
+        <span class="user-name">My Profile</span>
+      </a>
+    </header>
+
+  <main id="main">
+    <section class="rm-hero">
+      <div class="container">
+        <span class="cat-tag">Personalized Learning Roadmap</span>
+        <h1 id="rmTitle">Your learning roadmap</h1>
+        <p id="rmIntro" class="lead"></p>
+        <p class="preview-note"><strong>Sample content.</strong> Topics, hours and resources are example guidance for the frontend preview, not a verified curriculum.</p>
+
+        <div class="controls">
+          <div><label for="careerSelect">Target career</label><select id="careerSelect"></select></div>
+          <div><label for="paceSelect">Study time per week</label>
+            <select id="paceSelect"><option value="3">3 hours</option><option value="5" selected>5 hours</option><option value="10">10 hours</option></select></div>
+        </div>
+
+        <div class="tiles" id="tiles"></div>
+        <div class="overall">
+          <div class="overall-top"><strong>Overall roadmap completion</strong><span id="overallPct">0%</span></div>
+          <div class="bar" role="progressbar" aria-label="Overall roadmap completion" aria-valuemin="0" aria-valuemax="100" id="overallBar"><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container rm-body">
+      <div class="tabs-wrap">
+        <div class="tabs" role="tablist" aria-label="Learning roadmap sections">
+          <button class="tab" role="tab" id="tab-learn" type="button" aria-selected="true" aria-controls="panel-learn" data-tab="learn">Learn Roadmap</button>
+          <button class="tab" role="tab" id="tab-plan" type="button" aria-selected="false" aria-controls="panel-plan" data-tab="plan" tabindex="-1">Study plan</button>
+        </div>
+      </div>
+
+      <div id="panel-learn" class="tab-panel" role="tabpanel" aria-labelledby="tab-learn">
+        <!-- Staged Learn Roadmap (careers that have a staged roadmap, QA first) -->
+        <div id="learn-staged" hidden></div>
+        <!-- Flat Learn Roadmap (other careers until their staged roadmaps are approved): A and B stacked -->
+        <div id="learn-flat" hidden>
+          <nav class="part-nav" aria-label="Learn Roadmap parts"><button type="button" class="chip" data-tab-go="basics">A. Basic Concepts</button><button type="button" class="chip" data-tab-go="ai">B. AI Integration</button></nav>
+          <section id="panel-basics" class="learn-part" aria-label="A. Basic Concepts"></section>
+          <section id="panel-ai" class="learn-part" aria-label="B. AI Integration"></section>
+        </div>
+      </div>
+
+      <div id="panel-plan" class="tab-panel" role="tabpanel" aria-labelledby="tab-plan" hidden>
+      <section class="next" id="nextBox" aria-live="polite" aria-labelledby="nextTitle"></section>
+
+      <section aria-labelledby="hStages">
+        <h2 id="hStages">Your learning stages</h2>
+        <ol class="timeline" id="timeline"></ol>
+      </section>
+
+      <section class="rm-foot">
+        <p>Want to see why these topics matter? Check <a href="discover-skills.html" id="gapLink" class="link">what your discovery work shows so far</a> or read the <a href="career-details.html" id="detailLink" class="link">career details</a>.</p>
+        <button class="btn btn-outline" type="button" id="resetBtn">Reset progress</button>
+      </section>
+      </div><!-- /#panel-plan -->
+    </div>
+  </main>
+
+  </div><!-- /.dash-main -->
+</div><!-- /.dash -->
+
+  <script src="student-shell.js"></script>
+  <!-- Shared career data (Stage 2A-1): load before the page script -->
+  <script src="data/shared-data.js"></script>
+  <script src="data/career-data.js"></script>
+  <script src="data/learn-content.js"></script>
+  <script src="data/learn-roadmap.js"></script>
+  <script src="data/qa-expanded.js"></script>
+  <script src="data/career-roadmaps.js"></script>
+  <script src="roadmap.js"></script>
+</body>
+</html>

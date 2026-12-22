@@ -1,0 +1,23 @@
+.sds-main{max-width:1120px;margin:0 auto;padding:32px 28px 56px}.sds-back,.sds-all{color:var(--primary,#6d28d9);text-decoration:none;font-weight:650}.sds-heading{margin:24px 0}.sds-kicker{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--primary,#6d28d9)}.sds-heading h1{font-size:clamp(27px,4vw,36px);margin:8px 0}.sds-heading p{color:var(--muted,#667085);max-width:680px;line-height:1.6}.sds-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,.9fr);gap:22px;align-items:start}.sds-panel,.sds-side{background:var(--card,#fff);border:1px solid var(--border,#dfe3ea);border-radius:18px;padding:24px;box-shadow:0 5px 18px rgba(20,30,50,.05)}.sds-progress-row{display:flex;justify-content:space-between;gap:12px;color:var(--muted,#667085);font-size:13px;border-bottom:1px solid var(--border,#e5e7eb);padding-bottom:14px;margin-bottom:22px}.sds-question{margin:0 0 22px}.sds-question h2{font-size:18px;margin:0 0 7px}.sds-question>p{color:var(--muted,#667085);margin:0 0 13px;line-height:1.5}.sds-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sds-option{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--border,#dfe3ea);border-radius:12px;padding:12px;cursor:pointer;line-height:1.4}.sds-option:has(input:checked){border-color:var(--primary,#6d28d9);background:color-mix(in srgb,var(--primary,#6d28d9) 8%,transparent)}.sds-option input{margin-top:3px;accent-color:var(--primary,#6d28d9)}.sds-text{width:100%;min-height:94px;border:1px solid var(--border,#dfe3ea);border-radius:12px;padding:12px;background:var(--input-bg,var(--card,#fff));color:var(--text,#182230);font:inherit;resize:vertical}.sds-actions{display:flex;justify-content:space-between;gap:12px;margin-top:26px}.sds-primary,.sds-secondary{border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer}.sds-primary{background:var(--primary,#6d28d9);color:#fff}.sds-secondary{background:var(--surface,#eef1f6);color:var(--text,#182230)}.sds-primary:disabled,.sds-secondary:disabled{opacity:.45;cursor:not-allowed}.sds-side h2{font-size:18px;margin:0 0 10px}.sds-side p{color:var(--muted,#667085);line-height:1.6}.sds-tip{background:var(--surface,#f4f6fa);border-radius:12px;padding:14px;margin:20px 0}.sds-tip p{margin:6px 0 0}.sds-complete{padding:18px;border-radius:12px;background:var(--surface,#f4f6fa);color:var(--text,#182230)}@media(max-width:800px){.sds-layout{grid-template-columns:1fr}.sds-main{padding:22px 16px}.sds-options{grid-template-columns:1fr}}
+/* Dark mode: session panels, options, headings and buttons must never stay white with light text. */
+html[data-theme="dark"] .sds-panel,
+html[data-theme="dark"] .sds-side{background:#111a2e !important;border-color:#334155 !important;color:#e2e8f0 !important;box-shadow:none}
+html[data-theme="dark"] .sds-heading h1,
+html[data-theme="dark"] .sds-panel h2,
+html[data-theme="dark"] .sds-side h2,
+html[data-theme="dark"] .sds-tip strong,
+html[data-theme="dark"] .sds-complete h2{color:#f8fafc !important}
+html[data-theme="dark"] .sds-heading p,
+html[data-theme="dark"] .sds-panel p,
+html[data-theme="dark"] .sds-side p,
+html[data-theme="dark"] .sds-progress-row{color:#cbd5e1 !important}
+html[data-theme="dark"] .sds-progress-row{border-bottom-color:#334155 !important}
+html[data-theme="dark"] .sds-option{background:#0f172a !important;color:#e2e8f0 !important;border-color:#475569 !important}
+html[data-theme="dark"] .sds-option:has(input:checked){background:#2e1f5e !important;border-color:#7192ef !important;color:#f8fafc !important}
+html[data-theme="dark"] .sds-text{background:#0b1220 !important;color:#f8fafc !important;border-color:#64748b !important}
+html[data-theme="dark"] .sds-text::placeholder{color:#94a3b8}
+html[data-theme="dark"] .sds-tip,
+html[data-theme="dark"] .sds-complete{background:#1e293b !important;color:#e2e8f0 !important}
+html[data-theme="dark"] .sds-secondary{background:#1e293b !important;color:#e2e8f0 !important;border:1px solid #475569}
+html[data-theme="dark"] .sds-primary{background:#3b65d8 !important;color:#fff !important}
+html[data-theme="dark"] .sds-back,html[data-theme="dark"] .sds-all,html[data-theme="dark"] .sds-kicker{color:#93b4ff !important}

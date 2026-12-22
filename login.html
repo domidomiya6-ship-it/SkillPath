@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Login | SkillPath</title>
+  <meta name="description" content="Log in to your SkillPath student account to continue your skill and career journey.">
+
+  <!-- Shared styles first, then this page's styles -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="login.css">
+
+  <!-- Theme script (same as index.html): prevents a white flash in dark mode -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("skillpath-theme");
+        if (!t && window.matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+<link rel="stylesheet" href="i18n.css"><script src="i18n.js"></script></head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== Shared navigation ===== -->
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo" aria-label="SkillPath home">
+        <span class="logo-mark">S</span><span>SkillPath</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="careers.html">Career Paths</a>
+        <a href="index.html#features">Features</a>
+        <a href="login.html" class="active" aria-current="page">Login</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode">🌙</button>
+        <a href="register.html" class="btn btn-primary">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="auth">
+    <div class="container auth-wrap">
+
+      <!-- Left: brand panel -->
+      <aside class="auth-brand" aria-label="About SkillPath">
+        <a href="index.html" class="logo logo-light auth-logo"><span class="logo-mark">S</span><span>SkillPath</span></a>
+        <h2>Welcome back</h2>
+        <p>Log in to continue discovering your skills and exploring the IT careers that fit you.</p>
+        <ul class="auth-points">
+          <li>Track your skill discovery</li>
+          <li>See careers matched to your strengths</li>
+          <li>Plan the skills to learn next</li>
+        </ul>
+      </aside>
+
+      <!-- Right: login form -->
+      <section class="auth-card" aria-labelledby="loginTitle">
+        <a href="index.html" class="auth-back">&larr; Back to Home</a>
+
+        <div class="auth-head">
+          <span class="logo-mark auth-mark" aria-hidden="true">S</span>
+          <h1 id="loginTitle">Student Login</h1>
+          <p>Enter your email and password to access your account.</p>
+        </div>
+
+        <div class="form-alert" id="formAlert" role="status" aria-live="polite" hidden></div>
+
+        <form id="loginForm" novalidate>
+
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com"
+                   autocomplete="email" aria-describedby="emailError" required>
+            <p class="field-error" id="emailError" aria-live="polite"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="password" name="password" placeholder="Enter your password"
+                     autocomplete="current-password" aria-describedby="passwordError" required>
+              <button type="button" class="toggle-pass" id="togglePass"
+                      aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+            <p class="field-error" id="passwordError" aria-live="polite"></p>
+          </div>
+
+          <div class="form-row">
+            <label class="check" for="remember">
+              <input type="checkbox" id="remember" name="remember">
+              <span>Remember me</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Log In</button>
+        </form>
+
+        <div class="demo-login-wrap" id="demoLoginWrap" hidden>
+          <div class="auth-divider"><span>or</span></div>
+          <button type="button" class="btn btn-secondary btn-block" id="demoLoginBtn">Try Preview Demo</button>
+        </div>
+
+        <p class="auth-switch">New to SkillPath? <a href="register.html" class="link">Create a student account</a></p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="logo logo-light"><span class="logo-mark">S</span><span>SkillPath</span></a>
+        <p>A personalized skill discovery and career guidance system for IT undergraduates.</p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="careers.html">Career Paths</a>
+        <a href="login.html">Login</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>Questions? Use the contact form in <a href="help.html">Help &amp; Support</a>.</p>
+        <p>University of Vavuniya, Sri Lanka</p>
+        <a href="help.html">Help</a>
+      </div>
+    </div>
+    <div class="container copyright">&copy; <span id="year">2026</span> SkillPath. All rights reserved.</div>
+  </footer>
+
+  <!-- Back-to-top button (script.js needs id="toTop") -->
+  <button class="to-top" id="toTop" aria-label="Back to top">&uarr;</button>
+
+  <script src="script.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

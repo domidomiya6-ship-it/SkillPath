@@ -1,0 +1,242 @@
+/* SkillPath – Multilingual support styles (English, Tamil, Sinhala) */
+
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--card, #fff);
+  border: 1.5px solid var(--border, #e2e8f0);
+  border-radius: 999px;
+  padding: 4px 10px 4px 8px;
+  height: 36px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.lang-switcher:hover,
+.lang-switcher:focus-within {
+  border-color: var(--purple, #7c3aed);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+}
+
+.lang-switcher .lang-ico {
+  font-size: 0.9rem;
+  line-height: 1;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.lang-switcher.is-translating {
+  border-color: var(--purple, #7c3aed);
+}
+
+.lang-switcher.is-translating .lang-ico {
+  animation: skillpath-spin 1.4s linear infinite;
+}
+
+@keyframes skillpath-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.lang-select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink, #172554);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  padding: 0 14px 0 0;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 5px) 52%, calc(100% - 1px) 52%;
+  background-size: 4px 4px, 4px 4px;
+  background-repeat: no-repeat;
+  outline: none;
+  max-width: 96px;
+}
+
+.lang-select option {
+  color: #0f172a;
+  background: #ffffff;
+}
+
+/* Dark theme match */
+html[data-theme="dark"] .lang-switcher {
+  background: var(--card, #1e293b);
+  border-color: var(--border, #334155);
+}
+
+html[data-theme="dark"] .lang-select {
+  color: var(--ink, #f8fafc);
+}
+
+html[data-theme="dark"] .lang-select option {
+  color: #f8fafc;
+  background: #1e293b;
+}
+
+/* Topbar / mobile compact spacing */
+.topbar .lang-switcher,
+.ep-top-right .lang-switcher {
+  height: 34px;
+  padding: 3px 9px 3px 7px;
+}
+
+@media (max-width: 820px) {
+  .navbar .nav-links.open .lang-switcher {
+    align-self: flex-start;
+    margin: 4px 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .topbar .lang-select,
+  .ep-top-right .lang-select {
+    font-size: 0.78rem;
+    max-width: 78px;
+  }
+  .topbar .lang-switcher .lang-ico,
+  .ep-top-right .lang-switcher .lang-ico {
+    display: none;
+  }
+  .topbar .lang-switcher,
+  .ep-top-right .lang-switcher {
+    padding: 3px 8px;
+  }
+}
+
+/* Settings page language cards */
+.lang-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.lang-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--border, #e2e8f0);
+  border-radius: 14px;
+  background: var(--card, #fff);
+  color: var(--ink, #172554);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.lang-card:hover {
+  border-color: var(--purple, #7c3aed);
+}
+
+.lang-card.active {
+  border-color: var(--purple, #7c3aed);
+  background: rgba(124, 58, 237, 0.08);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+}
+
+.lang-card b {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.lang-card small {
+  font-size: 0.82rem;
+  color: var(--muted, #475569);
+}
+
+html[data-theme="dark"] .lang-card {
+  background: var(--card, #1e293b);
+  border-color: var(--border, #334155);
+  color: var(--ink, #f8fafc);
+}
+
+html[data-theme="dark"] .lang-card.active {
+  background: rgba(124, 58, 237, 0.18);
+  border-color: #a78bfa;
+}
+
+@media (max-width: 640px) {
+  .lang-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Native script typography for crisp Tamil & Sinhala rendering */
+html[lang="ta"] body {
+  font-family: "Noto Sans Tamil", "Latha", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.62;
+}
+
+html[lang="si"] body {
+  font-family: "Noto Sans Sinhala", "Iskoola Pota", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.62;
+}
+
+html[lang="ta"] h1,
+html[lang="ta"] h2,
+html[lang="ta"] h3,
+html[lang="si"] h1,
+html[lang="si"] h2,
+html[lang="si"] h3 {
+  line-height: 1.32;
+}
+
+/* Prevent crowding/wrapping in public navbar & balance longer Tamil/Sinhala headlines */
+html[lang="ta"] .navbar .nav-links,
+html[lang="si"] .navbar .nav-links {
+  gap: 14px;
+}
+
+html[lang="ta"] .navbar .nav-links a,
+html[lang="si"] .navbar .nav-links a {
+  font-size: 0.86rem;
+  white-space: nowrap;
+}
+
+html[lang="ta"] .navbar .nav-inner,
+html[lang="si"] .navbar .nav-inner {
+  gap: 18px;
+}
+
+html[lang="ta"] .navbar .logo,
+html[lang="si"] .navbar .logo {
+  flex-shrink: 0;
+}
+
+html[lang="ta"] .navbar .btn,
+html[lang="si"] .navbar .btn {
+  padding: 9px 16px;
+  font-size: 0.86rem;
+}
+
+html[lang="ta"] .hero-text h1,
+html[lang="si"] .hero-text h1 {
+  font-size: clamp(1.85rem, 3.1vw, 2.75rem);
+}
+
+html[lang="ta"] .journey-welcome h1,
+html[lang="si"] .journey-welcome h1 {
+  font-size: clamp(1.65rem, 2.7vw, 2.25rem);
+}
+
+html[lang="ta"] .hero-art svg text,
+html[lang="si"] .hero-art svg text {
+  font-size: 11px;
+}
+
+html[lang="ta"] .hero-art svg text:first-of-type,
+html[lang="si"] .hero-art svg text:first-of-type {
+  text-anchor: start;
+  transform: translateX(-22px);
+}

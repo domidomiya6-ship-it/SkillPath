@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Profile – SkillPath</title><meta name="description" content="Your SkillPath profile, the careers you have tried and your Knowledge Check summary.">
+  <!-- Shared tokens, dashboard shell, then page styles -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="student-shell.css">
+  <link rel="stylesheet" href="profile.css">
+  <!-- Apply saved theme before the page paints -->
+  <script src="sync.js"></script>
+<script>
+    (function () {
+      try {
+        var t = localStorage.getItem("skillpath-theme");
+        if (!t && window.matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+<link rel="stylesheet" href="i18n.css"><script src="i18n.js"></script></head>
+<body data-page="profile.html">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="dash">
+
+  <!-- ===== Shared student sidebar (the menu links are drawn by student-shell.js from one list; set data-page on <body>) ===== -->
+  <aside class="sidebar" id="sidebar" aria-label="Student sidebar">
+    <a href="dashboard.html" class="logo logo-light"><span class="logo-mark">S</span><span>SkillPath</span></a>
+    <nav class="side-nav" aria-label="Student dashboard" data-side-menu="main"></nav>
+    <nav class="side-nav side-foot" aria-label="Account" data-side-menu="account"></nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <div class="dash-main">
+    <!-- ===== Shared top navigation ===== -->
+    <header class="topbar">
+      <button class="side-toggle" id="sideToggle" aria-label="Open sidebar" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <h1 class="top-title">My Profile</h1>
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode">&#127769;</button>
+      <a href="profile.html" class="user-chip" aria-label="My profile">
+        <span class="mini-avatar" id="chipAvatar" aria-hidden="true"></span>
+        <span class="user-name" data-f="fullName"></span>
+      </a>
+    </header>
+
+    <main id="main" class="content">
+      <p class="sample-note">Your details are saved in this browser and synced when the server is running. Careers and skills come from your Find My Skills work.</p>
+
+      <!-- ===== Profile header ===== -->
+      <section class="card profile-head">
+        <div class="avatar-wrap">
+          <div class="avatar" id="avatar" role="img" aria-label="Student profile picture"></div>
+          <button class="avatar-btn" id="avatarBtn" aria-label="Upload profile picture" title="Upload profile picture">&#128247;</button>
+          <input type="file" id="photoInput" aria-label="Choose a profile picture" accept="image/*" hidden>
+        </div>
+        <div class="head-info">
+          <h2 data-f="fullName"></h2>
+          <p><span data-f="degreeShort"></span> &middot; <span data-f="academicYear"></span></p>
+          <p class="head-mail" data-f="email"></p>
+          <p class="photo-msg" id="photoMsg" role="status"></p>
+        </div>
+        <a href="edit-profile.html" class="btn btn-primary">Edit Profile</a>
+      </section>
+
+      <div class="profile-grid">
+        <!-- Student details -->
+        <section class="card">
+          <h2 class="card-title">Student details</h2>
+          <dl class="info-list">
+            <dt>Full name</dt><dd data-f="fullName"></dd>
+            <dt>Student ID</dt><dd data-f="studentId"></dd>
+            <dt>University email</dt><dd data-f="email"></dd>
+            <dt>University</dt><dd data-f="university"></dd>
+            <dt>Degree programme</dt><dd data-f="degree"></dd>
+            <dt>Academic year</dt><dd data-f="academicYear"></dd>
+            <dt>Phone number</dt><dd data-f="phone"></dd>
+          </dl>
+        </section>
+
+        <!-- Profile completion -->
+        <section class="card">
+          <h2 class="card-title">Profile completion</h2>
+          <div class="completion">
+            <div class="ring" role="img" id="ring" aria-label="Profile completion">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="ring-track" cx="60" cy="60" r="52"/>
+                <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="52"/>
+              </svg>
+              <span class="ring-text" id="ringText">0%</span>
+            </div>
+            <div>
+              <p id="completionMsg"></p>
+              <ul class="todo" id="todoList"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Academic information -->
+        <section class="card">
+          <h2 class="card-title">Academic information</h2>
+          <dl class="info-list">
+            <dt>Faculty</dt><dd data-f="faculty"></dd>
+            <dt>Department</dt><dd data-f="department"></dd>
+            <dt>Enrolled year</dt><dd data-f="enrolled"></dd>
+            <dt>Current semester</dt><dd data-f="semester"></dd>
+            <dt>Expected graduation</dt><dd data-f="graduation"></dd>
+          </dl>
+        </section>
+
+        <!-- Career interests -->
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title">Careers I have tried</h2>
+            <a href="discover-skills.html" class="card-link">Explore</a>
+          </div>
+          <ul class="chips" id="interestList"></ul>
+        </section>
+
+        <!-- Technical skills -->
+        <section class="card span-2">
+          <div class="card-head">
+            <h2 class="card-title">What my Knowledge Check shows</h2>
+            <a href="discover-skills.html" class="card-link">Go to Find My Skills</a>
+          </div>
+          <ul class="skills" id="skillList"></ul>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="student-shell.js"></script>
+<script src="data/assignments-content.js"></script><script src="data/knowledge-questions.js"></script><script src="skill-evaluation.js"></script><script src="profile.js"></script>
+</body>
+</html>

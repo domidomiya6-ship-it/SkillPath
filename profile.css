@@ -1,0 +1,77 @@
+/* ==========================================================
+   SkillPath – Student Profile page styles
+   ========================================================== */
+.content { width: 100%; max-width: 1100px; margin-inline: auto; padding: 1.5rem; }
+.sample-note { margin: 0 0 1rem; padding: .6rem .9rem; border-radius: 10px; background: #EEF2FF; color: var(--navy); font-size: .9rem; }
+
+/* ---------- Profile header ---------- */
+.profile-head { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+.avatar-wrap { position: relative; }
+.avatar { display: grid; place-items: center; width: 112px; height: 112px; border-radius: 50%; background: linear-gradient(135deg, var(--navy), var(--purple)); background-size: cover; background-position: center; color: #fff; font-size: 2.3rem; font-weight: 700; }
+.avatar-btn { position: absolute; right: -2px; bottom: -2px; width: 36px; height: 36px; border: 3px solid var(--white); border-radius: 50%; background: var(--blue); color: #fff; cursor: pointer; }
+.head-info { flex: 1; min-width: 220px; }
+.head-info h2 { margin-bottom: .2rem; font-size: 1.7rem; }
+.head-info p { margin: 0 0 .2rem; }
+.head-mail { color: var(--purple); font-weight: 600; }
+.photo-msg { font-size: .875rem; min-height: 1.2em; }
+
+/* ---------- Grid + card parts ---------- */
+.profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1.2rem; }
+.span-2 { grid-column: 1 / -1; }
+.card-title { margin: 0 0 1rem; font-size: 1.15rem; }
+.card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.card-link { color: var(--purple); font-weight: 600; font-size: .95rem; }
+.card-link:hover { text-decoration: underline; }
+
+.info-list { display: grid; grid-template-columns: max-content 1fr; gap: .7rem 1.4rem; margin: 0; }
+.info-list dt { color: var(--muted); font-size: .92rem; }
+.info-list dd { margin: 0; color: var(--text); font-weight: 600; overflow-wrap: anywhere; }
+.info-list dd.empty { color: var(--muted); font-weight: 400; font-style: italic; }
+
+/* ---------- Completion ring ---------- */
+.completion { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; }
+.ring { position: relative; width: 124px; height: 124px; flex: none; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 11; }
+.ring-track { stroke: var(--border); }
+.ring-fill { stroke: var(--purple); stroke-linecap: round; transition: stroke-dashoffset .8s ease; }
+.ring-text { position: absolute; inset: 0; display: grid; place-items: center; color: var(--navy); font-size: 1.6rem; font-weight: 700; }
+.completion p { margin-bottom: .4rem; font-weight: 600; color: var(--text); }
+.todo { margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: .92rem; }
+.todo button,
+.todo a { padding: 0; border: 0; background: none; color: var(--purple); font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; }
+
+/* ---------- Chips + skills ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; padding: 0; list-style: none; }
+.chips li { padding: .45rem 1rem; border-radius: 999px; background: #EDE9FE; color: #5B21B6; font-weight: 600; font-size: .92rem; }
+.chips li:first-child { background: var(--purple); color: #fff; }
+
+.skills { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2rem; margin: 0; padding: 0; list-style: none; }
+.skill-top { display: flex; justify-content: space-between; margin-bottom: .35rem; font-weight: 600; color: var(--text); }
+.skill-top span:last-child { color: var(--muted); font-weight: 400; font-size: .9rem; }
+.bar { height: 9px; border-radius: 999px; background: var(--border); overflow: hidden; }
+.bar-fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--blue), var(--purple)); transition: width .8s ease; }
+
+/* ---------- Dark mode ---------- */
+[data-theme="dark"] .sample-note { background: #14213D; color: #C7D2FE; }
+[data-theme="dark"] .avatar-btn { border-color: #111A2E; }
+[data-theme="dark"] .ring-text { color: #F1F5F9; }
+[data-theme="dark"] .head-mail,
+[data-theme="dark"] .card-link,
+[data-theme="dark"] .todo button,
+[data-theme="dark"] .todo a { color: #A78BFA; }
+[data-theme="dark"] .chips li { background: #2E1B5E; color: #DDD6FE; }
+[data-theme="dark"] .chips li:first-child { background: var(--purple); color: #fff; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .profile-grid, .skills { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .content { padding: 1rem; }
+  .profile-head { flex-direction: column; text-align: center; }
+  .profile-head .btn { width: 100%; text-align: center; }
+  .info-list { grid-template-columns: 1fr; gap: .1rem; }
+  .info-list dd { margin-bottom: .6rem; }
+}
+@media (prefers-reduced-motion: reduce) { .ring-fill, .bar-fill { transition: none; } }

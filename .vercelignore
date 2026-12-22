@@ -1,0 +1,9 @@
+.aistudio
+.playwright-cli
+.env*
+!.env.example
+tools
+*.test.js
+*.md
+node_modules
+dist

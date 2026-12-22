@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Profile | SkillPath</title>
+  <meta name="description" content="Update your SkillPath student profile, skills and career interests.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="edit-profile.css">
+  <script src="sync.js"></script>
+<script>
+    (function () {
+      try {
+        var t = localStorage.getItem("skillpath-theme");
+        if (!t && window.matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+<link rel="stylesheet" href="i18n.css"><script src="i18n.js"></script></head>
+<body class="ep">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="ep-overlay" id="overlay"></div>
+
+  <!-- ===== Sidebar (same links as the other dashboard pages; My Profile is active) ===== -->
+  <aside class="ep-side" id="sidebar" aria-label="Dashboard navigation">
+    <a href="dashboard.html" class="logo logo-light ep-logo" aria-label="SkillPath dashboard"><span class="logo-mark">S</span><span>SkillPath</span></a>
+    <nav class="ep-nav">
+      <a href="dashboard.html"><span aria-hidden="true">🏠</span>Dashboard</a>
+      <p class="ep-nav-head">Stage 1 · Discover yourself</p>
+      <a href="discover-skills.html"><span aria-hidden="true">✅</span>Find My Skills</a>
+      <p class="ep-nav-head">Stage 2 · Discover careers</p>
+      <a href="recommendations.html"><span aria-hidden="true">🧭</span>My Career Matches</a>
+      <a href="careers.html"><span aria-hidden="true">📚</span>Explore All Careers (optional)</a>
+      <p class="ep-nav-head">Stage 3 · Develop yourself</p>
+      <a href="roadmap.html"><span aria-hidden="true">🗺️</span>Learn Roadmap</a>
+      <a href="assignments.html"><span aria-hidden="true">✏️</span>Practice Projects</a>
+      <p class="ep-nav-head">Account</p>
+      <a href="profile.html" class="active" aria-current="page"><span aria-hidden="true">👤</span>My Profile</a>
+      <a href="settings.html"><span aria-hidden="true">⚙️</span>Settings</a>
+      <a href="help.html"><span aria-hidden="true">❓</span>Help &amp; Support</a>
+    </nav>
+    <a href="login.html" class="ep-logout"><span aria-hidden="true">🚪</span>Logout</a>
+  </aside>
+
+  <div class="ep-main">
+    <!-- ===== Top navigation ===== -->
+    <header class="ep-top">
+      <button class="ep-icon" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+      <h1 class="ep-title">Edit Profile</h1>
+      <div class="ep-top-right">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">🌙</button>
+        <a href="profile.html" class="chip-user" aria-label="My profile"><span class="mini-av" id="topAv" aria-hidden="true">S</span><span id="topName">Student</span></a>
+      </div>
+    </header>
+
+    <main id="main" class="ep-content">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="profile.html">My Profile</a><span aria-hidden="true">/</span><span>Edit</span></nav>
+      <p class="note"><strong>Your details.</strong> Changes are saved in this browser and synced with your account when the server is running.</p>
+      <div class="alert" id="alertBox" role="alert" hidden></div>
+
+      <form id="profileForm" novalidate>
+
+        <!-- Picture -->
+        <section class="panel" aria-labelledby="hPic">
+          <h2 id="hPic">Profile picture</h2>
+          <div class="pic-row">
+            <div class="pic" id="picPreview" aria-label="Profile picture preview"><span id="picInitials">SS</span></div>
+            <div>
+              <div class="pic-btns">
+                <label class="btn btn-outline btn-sm" for="picInput">Choose picture</label>
+                <button type="button" class="btn btn-sm btn-quiet" id="picRemove">Remove</button>
+              </div>
+              <input type="file" id="picInput" accept="image/png,image/jpeg,image/webp" hidden>
+              <p class="hint">JPG, PNG or WebP, up to 2 MB. The preview is not uploaded.</p>
+              <p class="err" id="picError"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Student information -->
+        <section class="panel" aria-labelledby="hInfo">
+          <h2 id="hInfo">Student information</h2>
+          <div class="grid">
+            <div class="fg span"><label for="fullName">Full name</label><input type="text" id="fullName" autocomplete="name"><p class="err" id="fullNameError"></p></div>
+            <div class="fg"><label for="studentId">Student ID</label><input type="text" id="studentId" autocomplete="off"><p class="err" id="studentIdError"></p></div>
+            <div class="fg"><label for="email">Email address</label><input type="email" id="email" autocomplete="email"><p class="err" id="emailError"></p></div>
+            <div class="fg span"><label for="phone">Phone number <span class="hint-inline">(optional)</span></label><input type="tel" id="phone" autocomplete="tel" inputmode="tel" placeholder="e.g. +94 77 123 4567" aria-describedby="phoneHint"><p class="hint" id="phoneHint">Add a contact number if you want to. You can leave this field empty.</p><p class="err" id="phoneError"></p></div>
+            <div class="fg span"><label for="university">University name</label><input type="text" id="university" autocomplete="organization"><p class="err" id="universityError"></p></div>
+            <div class="fg"><label for="degree">Degree programme</label><select id="degree"></select><p class="err" id="degreeError"></p></div>
+            <div class="fg"><label for="academicYear">Academic year</label><select id="academicYear"></select><p class="err" id="academicYearError"></p></div>
+          </div>
+        </section>
+
+        <!-- Academic information -->
+        <section class="panel" id="academicInfo" aria-labelledby="hAcad">
+          <h2 id="hAcad">Academic information <span class="hint-inline">(optional)</span></h2>
+          <p class="hint">Add your faculty and department to complete your academic profile.</p>
+          <div class="grid">
+            <div class="fg"><label for="faculty">Faculty</label><input type="text" id="faculty" placeholder="e.g. Faculty of Applied Science"><p class="err" id="facultyError"></p></div>
+            <div class="fg"><label for="department">Department</label><input type="text" id="department" placeholder="e.g. Department of Physical Science"><p class="err" id="departmentError"></p></div>
+            <div class="fg"><label for="enrolled">Enrolled year</label><input type="text" id="enrolled" placeholder="e.g. 2022"><p class="err" id="enrolledError"></p></div>
+            <div class="fg"><label for="semester">Current semester</label><input type="text" id="semester" placeholder="e.g. Semester 1"><p class="err" id="semesterError"></p></div>
+            <div class="fg span"><label for="graduation">Expected graduation</label><input type="text" id="graduation" placeholder="e.g. 2026"><p class="err" id="graduationError"></p></div>
+          </div>
+        </section>
+
+        <!-- Skills -->
+        <section class="panel" aria-labelledby="hSkills">
+          <h2 id="hSkills">Technical skills</h2>
+          <p class="hint">Add up to 12 skills and choose your honest level for each.</p>
+          <ul class="skill-list" id="skillList"></ul>
+          <div class="add-row">
+            <input type="text" id="newSkill" list="skillSuggest" placeholder="e.g. Python" aria-label="Skill name" maxlength="30">
+            <select id="newLevel" aria-label="Skill level"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select>
+            <button type="button" class="btn btn-outline btn-sm" id="addSkill">Add skill</button>
+            <datalist id="skillSuggest"></datalist>
+          </div>
+          <p class="err" id="skillsError"></p>
+        </section>
+
+        <!-- Interests -->
+        <section class="panel" aria-labelledby="hInt">
+          <h2 id="hInt">Career interests</h2>
+          <p class="hint">Choose up to 5 areas that interest you most (optional).</p>
+          <div class="chips" id="interestChips"></div>
+          <p class="err" id="interestsError"></p>
+        </section>
+
+        <div class="actions">
+          <span class="dirty" id="dirtyNote" hidden>You have unsaved changes</span>
+          <button type="button" class="btn btn-quiet" id="cancelBtn">Cancel</button>
+          <button type="button" class="btn btn-outline" id="resetBtn">Reset form</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <dialog class="modal" id="discardDialog" aria-labelledby="discardTitle">
+    <h3 id="discardTitle">Discard your changes?</h3>
+    <p>You have unsaved changes. If you leave now they will be lost.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" id="keepEditing">Keep editing</button>
+      <a class="btn btn-primary" href="profile.html">Discard and leave</a>
+    </div>
+  </dialog>
+
+  <script src="edit-profile.js"></script>
+</body>
+</html>

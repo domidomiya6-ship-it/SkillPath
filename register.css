@@ -1,0 +1,46 @@
+/* SkillPath – Registration page (loads after style.css and login.css) */
+
+.reg-wrap { grid-template-columns: .8fr 1.35fr; max-width: 1060px; }
+.reg .auth-brand { padding: 2.6rem 2.2rem; }
+.reg .auth-card { padding: 2.2rem 2.4rem; }
+
+/* Two-column field grid */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.form-grid .span-2 { grid-column: 1 / -1; }
+
+/* Select boxes match the text inputs */
+.form-group select {
+  width: 100%; padding: .75rem .9rem; font: inherit; color: var(--text);
+  background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px;
+  transition: border-color .2s, box-shadow .2s; cursor: pointer;
+}
+.form-group select:focus { outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px rgba(124, 58, 237, .18); }
+.form-group select.invalid { border-color: #DC2626; }
+.form-group select.valid { border-color: #16A34A; }
+
+/* Password strength indicator */
+.strength { height: 6px; margin-top: .55rem; border-radius: 999px; background: var(--border); overflow: hidden; }
+.strength-bar { display: block; height: 100%; width: 0; border-radius: 999px; background: #DC2626; transition: width .3s, background .3s; }
+.strength-bar.weak   { width: 33%;  background: #DC2626; }
+.strength-bar.medium { width: 66%;  background: #F59E0B; }
+.strength-bar.strong { width: 100%; background: #16A34A; }
+.strength-text { margin: .35rem 0 0; font-size: .85rem; }
+
+/* Terms checkbox */
+.terms { margin: .2rem 0 1.3rem; }
+.terms .check { align-items: flex-start; line-height: 1.5; }
+.terms .check input { margin-top: .2rem; flex-shrink: 0; }
+.terms .field-error { margin-left: 1.65rem; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .reg-wrap { grid-template-columns: 1fr; max-width: 640px; }
+  .reg .auth-brand { display: none; }
+}
+@media (max-width: 560px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .reg .auth-card { padding: 1.6rem 1.2rem; }
+}
+
+/* ---------- Dark mode ---------- */
+[data-theme="dark"] .form-group select { background: #0B1120; }
