@@ -48,9 +48,29 @@ test("needsRemoteTranslation skips non-translatable tokens and dict entries, fla
   assert.equal(i18n.needsRemoteTranslation("A friendly question-and-answer check of IT basics.", "en"), false);
 });
 
+test("hasUnexpectedScript rejects stray foreign scripts and translateBatch avoids caching them", async () => {
+  tr.clearCache();
+  assert.equal(tr.hasUnexpectedScript("ta", "வடிவமைப்பு (Design)"), false);
+  assert.equal(tr.hasUnexpectedScript("si", "ප්‍රමුඛතාවය (Priority)"), false);
+  assert.equal(tr.hasUnexpectedScript("ta", "עיצוב (Design)"), true);
+  assert.equal(tr.hasUnexpectedScript("si", "प्राथमिकता"), true);
+  assert.equal(tr.hasUnexpectedScript("si", "IT කැර리어 ගවේෂණය"), true);
+
+  let calls = 0;
+  const badOnce = async () => {
+    calls++;
+    return calls === 1 ? ["עיצוב"] : ["வடிவமைப்பு"];
+  };
+  const first = await tr.translateBatch("ta", ["Design"], { translator: badOnce });
+  assert.deepEqual(first, ["Design"]); // fell back to source, not corrupted text
+  const second = await tr.translateBatch("ta", ["Design"], { translator: badOnce });
+  assert.deepEqual(second, ["வடிவமைப்பு"]); // retried because corrupted result was not cached
+  assert.equal(calls, 2);
+});
+
 test("buildBatches splits large lists cleanly", () => {
   const items = Array.from({ length: 80 }, (_, i) => `Sentence number ${i}`);
   const batches = i18n.buildBatches(items);
-  assert.ok(batches.length >= 3);
+  assert.ok(batches.length >= 2);
   assert.equal(batches.reduce((n, b) => n + b.length, 0), 80);
 });

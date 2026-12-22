@@ -67,17 +67,30 @@ function validateTranslateRequest(body) {
   return { targetLang, texts };
 }
 
+const UNEXPECTED_SCRIPT_RE = {
+  ta: /[^\u0000-\u007F\u0080-\u024F\u0B80-\u0BFF\u2000-\u206F\u2190-\u21FF\u2200-\u22FF\u25A0-\u27BF\uFE00-\uFE0F\uD800-\uDFFF]/,
+  si: /[^\u0000-\u007F\u0080-\u024F\u0D80-\u0DFF\u2000-\u206F\u2190-\u21FF\u2200-\u22FF\u25A0-\u27BF\uFE00-\uFE0F\uD800-\uDFFF]/
+};
+
+function hasUnexpectedScript(targetLang, text) {
+  const rx = UNEXPECTED_SCRIPT_RE[targetLang];
+  if (!rx) return false;
+  return rx.test(String(text || ""));
+}
+
 function buildSystemInstruction(targetLang) {
   const langName = LANG_NAMES[targetLang];
+  const scriptName = targetLang === "ta" ? "Tamil" : "Sinhala";
   return [
     `You are a professional localization translator for SkillPath, an IT career guidance web app for university undergraduates in Sri Lanka.`,
     `Translate every string in the provided JSON array into natural, clear, accurate ${langName}.`,
     `Rules:`,
     `1. Return ONLY a JSON array of strings with the EXACT same length and order as the input array.`,
-    `2. Preserve technical acronyms and proper brand names where appropriate (e.g., SkillPath, HTML, CSS, JavaScript, SQL, API, Git, QA, UI/UX, DevOps, IT, CV, URL, PDF, IEEE).`,
-    `3. Preserve leading/trailing punctuation, arrows (→, ←), symbols (·, ✓, •), numbers, and placeholders intact.`,
-    `4. Keep button/nav translations concise so they fit cleanly in UI layouts.`,
-    `5. Do not add commentary, notes, markdown fences, or extra items.`
+    `2. Use ONLY ${scriptName} script (plus standard Latin technical terms, numbers, and punctuation). NEVER include characters from any other script (no Hindi/Devanagari, Bengali, Hebrew, Arabic, Korean, Burmese, etc.).`,
+    `3. Preserve technical acronyms and proper brand names where appropriate (e.g., SkillPath, HTML, CSS, JavaScript, SQL, API, Git, QA, UI/UX, DevOps, IT, CV, URL, PDF, IEEE).`,
+    `4. Preserve leading/trailing punctuation, arrows (→, ←), symbols (·, ✓, •), numbers, and placeholders intact.`,
+    `5. Keep button/nav translations concise so they fit cleanly in UI layouts.`,
+    `6. Do not add commentary, notes, markdown fences, or extra items.`
   ].join("\n");
 }
 
@@ -105,7 +118,7 @@ async function callGeminiTranslate(targetLang, missingTexts) {
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const interaction = await ai.interactions.create({
-        model: "gemini-3.5-flash-lite",
+        model: "gemini-helium",
         system_instruction: buildSystemInstruction(targetLang),
         input: JSON.stringify(missingTexts),
         generation_config: { thinking_level: "minimal" },
@@ -163,8 +176,12 @@ async function translateBatch(targetLang, texts, opts = {}) {
     const translated = await translator(targetLang, missingTexts);
     for (let j = 0; j < missingTexts.length; j++) {
       const src = missingTexts[j];
-      const dst = String(translated[j] == null ? src : translated[j]).trim() || src;
-      setCached(targetLang, src, dst);
+      const rawDst = String(translated[j] == null ? src : translated[j]).trim() || src;
+      const corrupted = hasUnexpectedScript(targetLang, rawDst);
+      const dst = corrupted ? src : rawDst;
+      if (!corrupted) {
+        setCached(targetLang, src, dst);
+      }
       for (const entry of missingMap.get(src)) {
         const lead = entry.text.match(/^\s*/)[0];
         const trail = entry.text.match(/\s*$/)[0];
@@ -186,5 +203,6 @@ module.exports = {
   validateTranslateRequest,
   translateBatch,
   parseTranslationArray,
+  hasUnexpectedScript,
   clearCache
 };
