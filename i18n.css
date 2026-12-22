@@ -233,10 +233,5 @@ html[lang="si"] .journey-welcome h1 {
 html[lang="ta"] .hero-art svg text,
 html[lang="si"] .hero-art svg text {
   font-size: 11px;
-}
-
-html[lang="ta"] .hero-art svg text:first-of-type,
-html[lang="si"] .hero-art svg text:first-of-type {
-  text-anchor: start;
-  transform: translateX(-22px);
+  text-anchor: middle;
 }
