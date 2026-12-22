@@ -93,10 +93,12 @@ test("toPgSql converts placeholders, inserts, and upserts cleanly", () => {
   );
 });
 
-test("getConnectionString checks DATABASE_URL then POSTGRES_URL variants", () => {
+test("getConnectionString checks DATABASE_URL then POSTGRES_URL variants and strips quotes", () => {
   assert.equal(db.getConnectionString({ DATABASE_URL: "  postgres://a  ", POSTGRES_URL: "postgres://b" }), "postgres://a");
+  assert.equal(db.getConnectionString({ DATABASE_URL: "\"postgres://quoted\"" }), "postgres://quoted");
   assert.equal(db.getConnectionString({ POSTGRES_URL: "postgres://b" }), "postgres://b");
   assert.equal(db.getConnectionString({ POSTGRES_URL_NON_POOLING: "postgres://c" }), "postgres://c");
+  assert.equal(db.getConnectionString({ SUPABASE_DB_URL: "postgres://d" }), "postgres://d");
   assert.equal(db.getConnectionString({}), "");
 });
 
@@ -106,9 +108,14 @@ test("mapPgError maps 23505 unique violations to ER_DUP_ENTRY", () => {
   assert.ok(mapped.sqlMessage.includes("email"));
 });
 
-test("getSslConfig verifies remote TLS by default, supports DATABASE_SSL_CA, and allows local plaintext", () => {
+test("getSslConfig handles Supabase poolers out of the box, supports DATABASE_SSL_CA, and verifies other remote hosts", () => {
   assert.equal(db.getSslConfig("postgresql://user:pass@localhost:5432/db", {}), false);
-  assert.deepEqual(db.getSslConfig("postgresql://user:pass@aws-0-ap-south-1.pooler.supabase.com:6543/postgres", {}), { rejectUnauthorized: true });
+  assert.deepEqual(db.getSslConfig("postgresql://user:pass@db.example.com:5432/postgres", {}), { rejectUnauthorized: true });
+  assert.deepEqual(db.getSslConfig("postgresql://user:pass@aws-0-ap-south-1.pooler.supabase.com:6543/postgres?sslmode=require", {}), { rejectUnauthorized: false });
+  assert.deepEqual(
+    db.getSslConfig("postgresql://user:pass@aws-0-ap-south-1.pooler.supabase.com:6543/postgres", { DATABASE_SSL_REJECT_UNAUTHORIZED: "true" }),
+    { rejectUnauthorized: true }
+  );
   assert.deepEqual(
     db.getSslConfig("postgresql://user:pass@aws-0-ap-south-1.pooler.supabase.com:6543/postgres", { DATABASE_SSL_CA: "line1\\nline2" }),
     { rejectUnauthorized: true, ca: "line1\nline2" }
@@ -118,7 +125,7 @@ test("getSslConfig verifies remote TLS by default, supports DATABASE_SSL_CA, and
     { rejectUnauthorized: false }
   );
   assert.deepEqual(
-    db.getSslConfig("postgresql://user:pass@aws-0-ap-south-1.pooler.supabase.com:6543/postgres", { DATABASE_SSL_REJECT_UNAUTHORIZED: "false" }),
+    db.getSslConfig("postgresql://user:pass@db.example.com:5432/postgres", { DATABASE_SSL_REJECT_UNAUTHORIZED: "false" }),
     { rejectUnauthorized: false }
   );
 });

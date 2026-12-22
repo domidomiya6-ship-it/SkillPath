@@ -19,10 +19,11 @@ function getConnectionString(env = process.env) {
   const candidates = [
     env.DATABASE_URL,
     env.POSTGRES_URL,
-    env.POSTGRES_URL_NON_POOLING
+    env.POSTGRES_URL_NON_POOLING,
+    env.SUPABASE_DB_URL
   ];
   for (const raw of candidates) {
-    const val = String(raw || "").trim();
+    const val = String(raw || "").trim().replace(/^['"]|['"]$/g, "").trim();
     if (val) return val;
   }
   return "";
@@ -49,7 +50,15 @@ function getSslConfig(connectionString, env = process.env) {
   if (ca) {
     return { rejectUnauthorized: true, ca };
   }
+  if (explicitReject === "true" || explicitReject === "1" || sslMode === "verify-full" || sslMode === "verify-ca") {
+    return { rejectUnauthorized: true };
+  }
   if (sslMode === "no-verify" || explicitReject === "false" || explicitReject === "0") {
+    return { rejectUnauthorized: false };
+  }
+  // Supabase poolers/hosts use a custom CA not present in Node's default trust store.
+  // Keep TLS encryption enabled while preventing SELF_SIGNED_CERT_IN_CHAIN out of the box.
+  if (hostname.endsWith(".pooler.supabase.com") || hostname.endsWith(".supabase.co")) {
     return { rejectUnauthorized: false };
   }
   return { rejectUnauthorized: true };

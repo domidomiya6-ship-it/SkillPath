@@ -281,6 +281,23 @@ const okKey = k =>
 const logErr = (label, err) =>
   console.error(label, err && (err.code || err.message || "Unknown error"));
 
+function dbErrorMessage(err) {
+  const code = String((err && err.code) || "");
+  if (code === "42P01") {
+    return "Database tables are missing. Run supabase/schema.sql in your Supabase SQL Editor.";
+  }
+  if (code === "28P01") {
+    return "Database authentication failed. Check the password in your DATABASE_URL.";
+  }
+  if (code === "SELF_SIGNED_CERT_IN_CHAIN" || code === "DEPTH_ZERO_SELF_SIGNED_CERT" || code === "UNABLE_TO_VERIFY_LEAF_SIGNATURE") {
+    return "Database SSL certificate error. Set DATABASE_SSL_CA or DATABASE_SSL_REJECT_UNAUTHORIZED=false in Vercel.";
+  }
+  if (code === "ENOTFOUND" || code === "ECONNREFUSED" || code === "ENETUNREACH" || code === "ETIMEDOUT") {
+    return "Could not connect to the database. Use the Supabase Transaction Pooler URL (port 6543) in DATABASE_URL.";
+  }
+  return "Server error. Please try again.";
+}
+
 /* ---------- duplicate database error helper ---------- */
 function duplicateField(err) {
   const info = String(
@@ -482,7 +499,7 @@ app.post("/api/register", registerLimiter, async (req, res) => {
 
     logErr("Register error:", err);
     res.status(500).json({
-      error: "Server error. Please try again."
+      error: dbErrorMessage(err)
     });
   }
 });
@@ -538,7 +555,7 @@ app.post("/api/login", loginLimiter, async (req, res) => {
   } catch (err) {
     logErr("Login error:", err);
     res.status(500).json({
-      error: "Server error. Please try again."
+      error: dbErrorMessage(err)
     });
   }
 });
@@ -568,7 +585,7 @@ app.get("/api/me", requireLogin, async (req, res) => {
   } catch (err) {
     logErr("Me error:", err);
     res.status(500).json({
-      error: "Server error. Please try again."
+      error: dbErrorMessage(err)
     });
   }
 });
@@ -722,7 +739,7 @@ app.put("/api/data/:key", verifySameOrigin, requireLogin, async (req, res) => {
   } catch (err) {
     logErr("Save data error:", err);
     res.status(500).json({
-      error: "Server error. Please try again."
+      error: dbErrorMessage(err)
     });
   }
 });
@@ -744,7 +761,7 @@ app.delete("/api/data/:key", verifySameOrigin, requireLogin, async (req, res) =>
   } catch (err) {
     logErr("Delete data error:", err);
     res.status(500).json({
-      error: "Server error. Please try again."
+      error: dbErrorMessage(err)
     });
   }
 });
@@ -763,7 +780,7 @@ app.delete("/api/account", verifySameOrigin, requireLogin, async (req, res) => {
   } catch (err) {
     logErr("Delete account error:", err);
     res.status(500).json({
-      error: "Server error. Please try again."
+      error: dbErrorMessage(err)
     });
   }
 });
