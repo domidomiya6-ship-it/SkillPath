@@ -83,14 +83,15 @@ function buildSystemInstruction(targetLang) {
   const scriptName = targetLang === "ta" ? "Tamil" : "Sinhala";
   return [
     `You are a professional localization translator for SkillPath, an IT career guidance web app for university undergraduates in Sri Lanka.`,
-    `Translate every string in the provided JSON array into natural, clear, accurate ${langName}.`,
+    `Translate every string in the provided JSON array into natural, clear, pure ${langName}.`,
     `Rules:`,
     `1. Return ONLY a JSON array of strings with the EXACT same length and order as the input array.`,
-    `2. Use ONLY ${scriptName} script (plus standard Latin technical terms, numbers, and punctuation). NEVER include characters from any other script (no Hindi/Devanagari, Bengali, Hebrew, Arabic, Korean, Burmese, etc.).`,
-    `3. Preserve technical acronyms and proper brand names where appropriate (e.g., SkillPath, HTML, CSS, JavaScript, SQL, API, Git, QA, UI/UX, DevOps, IT, CV, URL, PDF, IEEE).`,
-    `4. Preserve leading/trailing punctuation, arrows (→, ←), symbols (·, ✓, •), numbers, and placeholders intact.`,
-    `5. Keep button/nav translations concise so they fit cleanly in UI layouts.`,
-    `6. Do not add commentary, notes, markdown fences, or extra items.`
+    `2. Use ONLY ${scriptName} script (plus true acronyms/brand names and punctuation). NEVER mix in characters from any other script (no Hindi/Devanagari, Bengali, Hebrew, Arabic, Korean, Burmese, etc.).`,
+    `3. DO NOT add English words in parentheses after translated words (e.g., never write "(Roadmap)", "(Development)", "(server)", "(database)", "(Knowledge Check)", "(Soft skills)"). Translate ordinary English words completely into ${scriptName}.`,
+    `4. Keep ONLY true technical acronyms, code/tool names, and proper brand names where appropriate (e.g., SkillPath, HTML, CSS, JavaScript, SQL, API, Git, GitHub, QA, UI/UX, DevOps, IT, CV, URL, PDF, IEEE, Java, Python, VS Code, Figma, Docker, Linux, MySQL, Node.js, REST, HTTP, JSON, OOP, CI/CD).`,
+    `5. Preserve leading/trailing punctuation, arrows (→, ←), symbols (·, ✓, •), numbers, and placeholders intact.`,
+    `6. Keep button/nav translations concise so they fit cleanly in UI layouts.`,
+    `7. Do not add commentary, notes, markdown fences, or extra items.`
   ].join("\n");
 }
 
@@ -118,7 +119,7 @@ async function callGeminiTranslate(targetLang, missingTexts) {
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const interaction = await ai.interactions.create({
-        model: "gemini-helium",
+        model: "gemini-3.5-flash-lite",
         system_instruction: buildSystemInstruction(targetLang),
         input: JSON.stringify(missingTexts),
         generation_config: { thinking_level: "minimal" },
