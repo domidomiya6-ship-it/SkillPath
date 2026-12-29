@@ -7,8 +7,8 @@
     "start": "node server/server.js",
     "dev": "node server/server.js",
     "build:vercel": "node scripts/build-static.js",
-    "build": "node --check server/server.js && node --check server/db.js && node --check server/translate.js && node --check api/index.js && node --check scripts/build-static.js && node --check i18n.js",
-    "lint": "node --check server/server.js && node --check server/db.js && node --check server/translate.js && node --check api/index.js && node --check scripts/build-static.js && node --check i18n.js"
+    "build": "node --check server/server.js && node --check server/db.js && node --check server/translate.js && node --check api/index.js && node --check scripts/build-static.js && node --check i18n.js && node --check animations.js",
+    "lint": "node --check server/server.js && node --check server/db.js && node --check server/translate.js && node --check api/index.js && node --check scripts/build-static.js && node --check i18n.js && node --check animations.js"
   },
   "dependencies": {
     "@google/genai": "^3.12.0",

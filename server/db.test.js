@@ -158,4 +158,14 @@ test("formatPgResult coerces BIGINT id and user_id strings to integers", () => {
   assert.equal(insertMeta.affectedRows, 1);
 });
 
-
+test("describeError maps Supabase/Postgres errors to actionable messages without exposing secrets", () => {
+  assert.ok(db.describeError({ code: "42P01" }).includes("supabase/schema.sql"));
+  assert.ok(db.describeError({ code: "42703" }).includes("Re-run supabase/schema.sql"));
+  assert.ok(db.describeError({ code: "28P01" }).includes("authentication failed"));
+  assert.ok(db.describeError({ code: "XX000", message: "Tenant or user not found" }).includes("tenant or user not found"));
+  assert.ok(db.describeError({ code: "53300", message: "MaxClientsInSessionMode" }).includes("port 6543"));
+  assert.ok(db.describeError({ code: "ERR_INVALID_URL" }).includes("URL-encode"));
+  assert.ok(db.describeError({ errors: [{ code: "ENETUNREACH", message: "connect ENETUNREACH" }] }).includes("port 6543"));
+  assert.equal(db.describeError({ code: "CUSTOM_ERR" }), "Server error (CUSTOM_ERR). Please check your Vercel logs and DATABASE_URL.");
+  assert.equal(db.describeError({ message: "postgres://secret@host/db boom" }), "Server error. Please try again.");
+});

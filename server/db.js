@@ -416,6 +416,86 @@ async function init() {
   return pool;
 }
 
+function getErrorCode(err) {
+  if (!err || typeof err !== "object") return "";
+  if (err.code) return String(err.code);
+  if (Array.isArray(err.errors)) {
+    for (const sub of err.errors) {
+      if (sub && sub.code) return String(sub.code);
+    }
+  }
+  if (err.cause && err.cause.code) return String(err.cause.code);
+  return "";
+}
+
+function getErrorText(err) {
+  if (!err || typeof err !== "object") return "";
+  const parts = [err.message || ""];
+  if (Array.isArray(err.errors)) {
+    for (const sub of err.errors) {
+      if (sub && sub.message) parts.push(sub.message);
+    }
+  }
+  if (err.cause && err.cause.message) parts.push(err.cause.message);
+  return parts.join(" ").toLowerCase();
+}
+
+function describeError(err) {
+  const code = getErrorCode(err);
+  const msg = getErrorText(err);
+
+  if (code === "42P01") {
+    return "Database tables are missing. Run supabase/schema.sql in your Supabase SQL Editor.";
+  }
+  if (code === "42703" || code === "23502" || code === "22001") {
+    return "Database table columns do not match the app. Re-run supabase/schema.sql in your Supabase SQL Editor.";
+  }
+  if (code === "42501") {
+    return "Database permission denied. Check your Supabase role and DATABASE_URL.";
+  }
+  if (code === "28P01" || code === "28000" || msg.includes("password authentication failed")) {
+    return "Database authentication failed. Check the password in your DATABASE_URL.";
+  }
+  if (msg.includes("tenant or user not found") || code === "XX000") {
+    return "Database connection error: tenant or user not found. Copy the exact Transaction Pooler URL (port 6543) from Supabase.";
+  }
+  if (code === "53300" || msg.includes("max clients") || msg.includes("too many clients")) {
+    return "Database has too many open connections. Switch DATABASE_URL to the Supabase Transaction Pooler URL (port 6543).";
+  }
+  if (code === "ERR_INVALID_URL" || msg.includes("invalid url")) {
+    return "DATABASE_URL is malformed. URL-encode special characters (like @, #, ?) in your database password.";
+  }
+  if (
+    code === "SELF_SIGNED_CERT_IN_CHAIN" ||
+    code === "DEPTH_ZERO_SELF_SIGNED_CERT" ||
+    code === "UNABLE_TO_VERIFY_LEAF_SIGNATURE" ||
+    code === "ERR_TLS_CERT_ALTNAME_INVALID"
+  ) {
+    return "Database SSL certificate error. Set DATABASE_SSL_CA or DATABASE_SSL_REJECT_UNAUTHORIZED=false in Vercel.";
+  }
+  if (
+    code === "ENOTFOUND" ||
+    code === "ECONNREFUSED" ||
+    code === "ENETUNREACH" ||
+    code === "EHOSTUNREACH" ||
+    code === "EAI_AGAIN" ||
+    code === "ETIMEDOUT" ||
+    code === "ECONNRESET" ||
+    code === "08001" ||
+    code === "08006" ||
+    code === "08P01" ||
+    code === "57P01" ||
+    msg.includes("connection terminated") ||
+    msg.includes("timeout expired")
+  ) {
+    return "Could not connect to the database. Use the Supabase Transaction Pooler URL (port 6543) in DATABASE_URL.";
+  }
+  if (/^[A-Z0-9_]{2,20}$/.test(code)) {
+    return `Server error (${code}). Please check your Vercel logs and DATABASE_URL.`;
+  }
+  return "Server error. Please try again.";
+}
+
 module.exports = {
   init,
   reset,
@@ -424,6 +504,7 @@ module.exports = {
   mapPgError,
   formatPgResult,
   getSslConfig,
+  describeError,
   get mode() {
     return mode;
   },

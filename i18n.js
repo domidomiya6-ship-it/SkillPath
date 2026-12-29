@@ -322,6 +322,15 @@
     "Privacy Policy": ["தனியுரிமைக் கொள்கை", "රහස්‍යතා ප්‍රතිපත්තිය"],
     "I agree to the": ["நான் ஒப்புக்கொள்கிறேன்:", "මම එකඟ වෙමි:"],
     "Sign in": ["உள்நுழைக", "පිවිසෙන්න"],
+    "Server error. Please try again.": ["சேவையகப் பிழை. தயவுசெய்து மீண்டும் முயற்சிக்கவும்.", "සේවාදායක දෝෂයකි. කරුණාකර නැවත උත්සාහ කරන්න."],
+    "Registration failed. Please try again.": ["பதிவு தோல்வியடைந்தது. தயவுசெய்து மீண்டும் முயற்சிக்கவும்.", "ලියාපදිංචි වීම අසාර්ථක විය. කරුණාකර නැවත උත්සාහ කරන්න."],
+    "Account created! Taking you to the login page...": ["கணக்கு உருவாக்கப்பட்டது! உள்நுழைவுப் பக்கத்திற்கு அழைத்துச் செல்கிறோம்...", "ගිණුම සාදන ලදී! පිවිසුම් පිටුවට යොමු කෙරේ..."],
+    "This email is already registered. Try logging in.": ["இந்த மின்னஞ்சல் ஏற்கனவே பதிவு செய்யப்பட்டுள்ளது. உள்நுழைய முயற்சிக்கவும்.", "මෙම විද්‍යුත් තැපෑල දැනටමත් ලියාපදිංචි කර ඇත. පිවිසීමට උත්සාහ කරන්න."],
+    "This Student ID is already registered.": ["இந்த மாணவர் அடையாள எண் ஏற்கனவே பதிவு செய்யப்பட்டுள்ளது.", "මෙම ශිෂ්‍ය හැඳුනුම්පත් අංකය දැනටමත් ලියාපදිංචි කර ඇත."],
+    "Database tables are missing. Run supabase/schema.sql in your Supabase SQL Editor.": ["தரவுத்தள அட்டவணைகள் இல்லை. உங்கள் Supabase SQL Editor இல் supabase/schema.sql ஐ இயக்கவும்.", "දත්ත සමුදා වගු නොමැත. ඔබේ Supabase SQL Editor හි supabase/schema.sql ක්‍රියාත්මක කරන්න."],
+    "Database authentication failed. Check the password in your DATABASE_URL.": ["தரவுத்தள அங்கீகாரம் தோல்வியடைந்தது. உங்கள் DATABASE_URL இல் உள்ள கடவுச்சொல்லைச் சரிபார்க்கவும்.", "දත්ත සමුදා සත්‍යාපනය අසාර්ථක විය. ඔබේ DATABASE_URL හි මුරපදය පරීක්ෂා කරන්න."],
+    "Could not connect to the database. Use the Supabase Transaction Pooler URL (port 6543) in DATABASE_URL.": ["தரவுத்தளத்துடன் இணைக்க முடியவில்லை. DATABASE_URL இல் Supabase Transaction Pooler இணைப்பைப் (port 6543) பயன்படுத்தவும்.", "දත්ත සමුදායට සම්බන්ධ විය නොහැකි විය. DATABASE_URL හි Supabase Transaction Pooler සබැඳිය (port 6543) භාවිත කරන්න."],
+    "Database connection error: tenant or user not found. Copy the exact Transaction Pooler URL (port 6543) from Supabase.": ["தரவுத்தள இணைப்புப் பிழை: பயனர் அல்லது tenant கண்டறியப்படவில்லை. Supabase இலிருந்து சரியான Transaction Pooler இணைப்பை (port 6543) நகலெடுக்கவும்.", "දත්ත සමුදා සම්බන්ධතා දෝෂය: පරිශීලක හෝ tenant හමු නොවීය. Supabase වෙතින් නිවැරදි Transaction Pooler සබැඳිය (port 6543) පිටපත් කරන්න."],
 
     /* ---- Settings & Language Section ---- */
     "Appearance": ["தோற்றம்", "පෙනුම"],
@@ -1846,11 +1855,22 @@
     observer.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
+  function ensureAnimations() {
+    if (typeof document === "undefined") return;
+    if (document.getElementById("skillpath-animations-js") || window.__skillpathAnimationsLoaded) return;
+    const script = document.createElement("script");
+    script.id = "skillpath-animations-js";
+    script.src = "animations.js";
+    script.defer = true;
+    document.head.appendChild(script);
+  }
+
   function initBrowser() {
     currentLang = getSavedLang();
     document.documentElement.setAttribute("lang", currentLang);
     document.documentElement.setAttribute("data-lang", currentLang);
     if (currentLang !== "en") ensureFonts();
+    ensureAnimations();
 
     const boot = () => {
       injectSwitchers();

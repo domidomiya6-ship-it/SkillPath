@@ -278,24 +278,15 @@ const okKey = k =>
   !k.startsWith("skillpath-i18n-cache-") &&
   k !== "skillpath-remember-email";
 
-const logErr = (label, err) =>
-  console.error(label, err && (err.code || err.message || "Unknown error"));
+const logErr = (label, err) => {
+  const code = err && err.code ? String(err.code) : "";
+  const rawMsg = err && err.message ? String(err.message) : "Unknown error";
+  const safeMsg = rawMsg.replace(/postgres(?:ql)?:\/\/\S+/gi, "[DATABASE_URL]");
+  console.error(label, code ? `${code}: ${safeMsg}` : safeMsg);
+};
 
 function dbErrorMessage(err) {
-  const code = String((err && err.code) || "");
-  if (code === "42P01") {
-    return "Database tables are missing. Run supabase/schema.sql in your Supabase SQL Editor.";
-  }
-  if (code === "28P01") {
-    return "Database authentication failed. Check the password in your DATABASE_URL.";
-  }
-  if (code === "SELF_SIGNED_CERT_IN_CHAIN" || code === "DEPTH_ZERO_SELF_SIGNED_CERT" || code === "UNABLE_TO_VERIFY_LEAF_SIGNATURE") {
-    return "Database SSL certificate error. Set DATABASE_SSL_CA or DATABASE_SSL_REJECT_UNAUTHORIZED=false in Vercel.";
-  }
-  if (code === "ENOTFOUND" || code === "ECONNREFUSED" || code === "ENETUNREACH" || code === "ETIMEDOUT") {
-    return "Could not connect to the database. Use the Supabase Transaction Pooler URL (port 6543) in DATABASE_URL.";
-  }
-  return "Server error. Please try again.";
+  return db.describeError(err);
 }
 
 /* ---------- duplicate database error helper ---------- */

@@ -1,0 +1,457 @@
+/* ==========================================================================
+   SkillPath – Global Motion & Micro-Interaction System
+   GPU-composited animations applied consistently across all 19 pages.
+   Respects prefers-reduced-motion and dark/light themes automatically.
+   ========================================================================== */
+
+:root {
+  --sp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sp-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --sp-dur-fast: 180ms;
+  --sp-dur-med: 380ms;
+  --sp-dur-slow: 640ms;
+  --sp-glow: 0 12px 28px rgba(124, 58, 237, 0.16), 0 4px 10px rgba(23, 37, 84, 0.08);
+  --sp-glow-dark: 0 14px 32px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(167, 139, 250, 0.22);
+}
+
+/* ---------- 1. Top Scroll Reading Progress Bar ---------- */
+.sp-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #7c3aed, #3b82f6, #a78bfa);
+  background-size: 200% 100%;
+  z-index: 120;
+  pointer-events: none;
+  opacity: 0.95;
+  animation: sp-gradient-x 6s ease infinite;
+}
+
+/* ---------- 2. Keyframes ---------- */
+@keyframes sp-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sp-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes sp-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+
+@keyframes sp-float-soft {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -5px, 0) rotate(1deg); }
+}
+
+@keyframes sp-gradient-x {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes sp-sheen {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+  100% { transform: translateX(260%) skewX(-20deg); }
+}
+
+@keyframes sp-ripple {
+  from {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.42;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(2.8);
+    opacity: 0;
+  }
+}
+
+@keyframes sp-theme-pop {
+  0% { transform: rotate(0deg) scale(1); }
+  45% { transform: rotate(160deg) scale(0.84); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes sp-pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.35); }
+  70% { box-shadow: 0 0 0 10px rgba(124, 58, 237, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0); }
+}
+
+@keyframes sp-lang-flash {
+  0% { opacity: 0.72; transform: translate3d(0, 3px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* ---------- 3. Page & Hero Entrance ---------- */
+main {
+  animation: sp-fade-in 0.36s var(--sp-ease) both;
+}
+
+.sp-lang-swap main {
+  animation: sp-lang-flash 0.28s var(--sp-ease) both;
+}
+
+.hero-text > *,
+.auth-head,
+.auth-brand > *,
+.journey-welcome > *,
+.cp-hero > *,
+.ds-hero > *,
+.rec-hero > *,
+.rm-hero > * {
+  animation: sp-fade-up 0.62s var(--sp-ease) both;
+}
+
+.hero-text > *:nth-child(2),
+.auth-brand > *:nth-child(2),
+.journey-welcome > *:nth-child(2),
+.cp-hero > *:nth-child(2),
+.ds-hero > *:nth-child(2),
+.rec-hero > *:nth-child(2),
+.rm-hero > *:nth-child(2) {
+  animation-delay: 80ms;
+}
+
+.hero-text > *:nth-child(3),
+.auth-brand > *:nth-child(3),
+.journey-welcome > *:nth-child(3),
+.cp-hero > *:nth-child(3),
+.ds-hero > *:nth-child(3),
+.rec-hero > *:nth-child(3),
+.rm-hero > *:nth-child(3) {
+  animation-delay: 160ms;
+}
+
+.hero-text > *:nth-child(4),
+.auth-brand > *:nth-child(4),
+.journey-welcome > *:nth-child(4) {
+  animation-delay: 240ms;
+}
+
+.auth-card {
+  animation: sp-fade-up 0.56s var(--sp-ease) both;
+}
+
+.hero-art {
+  animation: sp-fade-up 0.68s var(--sp-ease) 120ms both;
+}
+
+.hero-art svg {
+  animation: sp-float-soft 7s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+/* ---------- 4. Scroll-Reveal System (progressive enhancement) ---------- */
+html.sp-anim-ready .sp-reveal {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0) scale(0.985);
+  transition:
+    opacity var(--sp-dur-slow) var(--sp-ease),
+    transform var(--sp-dur-slow) var(--sp-ease);
+  transition-delay: var(--sp-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html.sp-anim-ready .sp-reveal.sp-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Keep elements that use the existing script.js .reveal class silky too */
+.reveal {
+  transition:
+    opacity var(--sp-dur-slow) var(--sp-ease),
+    transform var(--sp-dur-slow) var(--sp-ease);
+}
+
+/* ---------- 5. Elevated Cards & Tiles ---------- */
+.card,
+.steps li,
+.panel,
+.flow-step,
+.flow-next,
+.career-card,
+.rec-card,
+.stat-card,
+.stage-card,
+.task-card,
+.method-card,
+.ds-card,
+.info-card,
+.profile-card,
+.lang-card,
+.help-card,
+.faq-item,
+.jp-grid > li,
+.journey-step,
+.cp-card,
+.ca-task,
+.tile,
+.theme-card,
+.contact-card {
+  transition:
+    transform var(--sp-dur-fast) var(--sp-ease),
+    box-shadow var(--sp-dur-med) var(--sp-ease),
+    border-color var(--sp-dur-fast) var(--sp-ease),
+    background-color var(--sp-dur-fast) var(--sp-ease);
+}
+
+.card:hover,
+.steps li:hover,
+.flow-step:hover,
+.career-card:hover,
+.rec-card:hover,
+.stat-card:hover,
+.stage-card:hover,
+.method-card:hover,
+.ds-card:hover,
+.info-card:hover,
+.lang-card:hover,
+.help-card:hover,
+.jp-grid > li:hover,
+.journey-step:hover,
+.cp-card:hover,
+.ca-task:hover,
+.tile:hover,
+.theme-card:hover,
+.contact-card:hover {
+  transform: translate3d(0, -4px, 0);
+  box-shadow: var(--sp-glow);
+}
+
+html[data-theme="dark"] .card:hover,
+html[data-theme="dark"] .steps li:hover,
+html[data-theme="dark"] .flow-step:hover,
+html[data-theme="dark"] .career-card:hover,
+html[data-theme="dark"] .rec-card:hover,
+html[data-theme="dark"] .stat-card:hover,
+html[data-theme="dark"] .stage-card:hover,
+html[data-theme="dark"] .method-card:hover,
+html[data-theme="dark"] .ds-card:hover,
+html[data-theme="dark"] .info-card:hover,
+html[data-theme="dark"] .lang-card:hover,
+html[data-theme="dark"] .help-card:hover,
+html[data-theme="dark"] .jp-grid > li:hover,
+html[data-theme="dark"] .journey-step:hover,
+html[data-theme="dark"] .cp-card:hover,
+html[data-theme="dark"] .ca-task:hover,
+html[data-theme="dark"] .tile:hover,
+html[data-theme="dark"] .theme-card:hover,
+html[data-theme="dark"] .contact-card:hover {
+  box-shadow: var(--sp-glow-dark);
+}
+
+/* Micro-bounce icons inside hovered cards */
+.card .icon,
+.steps li .step-no,
+.flow-step .flow-num {
+  transition: transform var(--sp-dur-med) var(--sp-ease-spring), box-shadow var(--sp-dur-fast) var(--sp-ease);
+}
+
+.card:hover .icon,
+.steps li:hover .step-no,
+.flow-step:hover .flow-num {
+  transform: scale(1.1) translate3d(0, -1px, 0);
+}
+
+/* Active step subtle pulse ring */
+.flow-step.current .flow-num {
+  animation: sp-pulse-ring 2.6s ease-out infinite;
+}
+
+/* ---------- 6. Buttons, Shimmer Sheen & Click Ripple ---------- */
+.btn,
+.flow-primary,
+.flow-secondary,
+.journey-primary,
+.to-top {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform var(--sp-dur-fast) var(--sp-ease),
+    box-shadow var(--sp-dur-fast) var(--sp-ease),
+    background-color var(--sp-dur-fast) var(--sp-ease),
+    border-color var(--sp-dur-fast) var(--sp-ease),
+    color var(--sp-dur-fast) var(--sp-ease),
+    opacity 0.25s var(--sp-ease);
+}
+
+.btn:hover,
+.flow-primary:hover,
+.flow-secondary:hover,
+.journey-primary:hover {
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.22);
+}
+
+.btn:active,
+.flow-primary:active,
+.flow-secondary:active,
+.journey-primary:active,
+.lang-card:active {
+  transform: translate3d(0, 0, 0) scale(0.97);
+}
+
+.btn-primary::after,
+.flow-primary::after,
+.journey-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: translateX(-140%) skewX(-20deg);
+  pointer-events: none;
+}
+
+.btn-primary:hover::after,
+.flow-primary:hover::after,
+.journey-primary:hover::after {
+  animation: sp-sheen 0.72s var(--sp-ease);
+}
+
+.sp-ripple-dot {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.42);
+  pointer-events: none;
+  animation: sp-ripple 0.56s var(--sp-ease) forwards;
+}
+
+/* ---------- 7. Navbar, Sidebar & Logo Polish ---------- */
+.navbar,
+.topbar {
+  transition: box-shadow var(--sp-dur-med) var(--sp-ease), background-color var(--sp-dur-fast) var(--sp-ease), border-color var(--sp-dur-fast) var(--sp-ease);
+}
+
+.navbar.sp-scrolled,
+.topbar.sp-scrolled {
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="dark"] .navbar.sp-scrolled,
+html[data-theme="dark"] .topbar.sp-scrolled {
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+
+.logo-mark {
+  transition: transform var(--sp-dur-med) var(--sp-ease-spring), box-shadow var(--sp-dur-fast) var(--sp-ease);
+}
+
+.logo:hover .logo-mark {
+  transform: rotate(-8deg) scale(1.08);
+  box-shadow: 0 8px 18px rgba(124, 58, 237, 0.32);
+}
+
+/* Underline reveal on public nav links */
+.nav-links a:not(.btn) {
+  position: relative;
+}
+
+.nav-links a:not(.btn)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--purple, #7c3aed);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--sp-dur-fast) var(--sp-ease);
+}
+
+.nav-links a:not(.btn):hover::after,
+.nav-links a:not(.btn).active::after {
+  transform: scaleX(1);
+}
+
+/* Sidebar link gentle slide on hover */
+.sidebar nav a {
+  transition: transform var(--sp-dur-fast) var(--sp-ease), background-color var(--sp-dur-fast) var(--sp-ease), color var(--sp-dur-fast) var(--sp-ease);
+}
+
+.sidebar nav a:hover:not(.active) {
+  transform: translate3d(4px, 0, 0);
+}
+
+/* ---------- 8. Animated Gradient Surfaces ---------- */
+.cta,
+.journey-welcome,
+.auth-brand,
+.ds-hero {
+  background-size: 160% 160%;
+  animation: sp-gradient-x 14s ease infinite;
+}
+
+/* ---------- 9. Theme Toggle Pop & Back-to-Top ---------- */
+.theme-toggle {
+  transition: transform var(--sp-dur-fast) var(--sp-ease), border-color var(--sp-dur-fast) var(--sp-ease), background-color var(--sp-dur-fast) var(--sp-ease);
+}
+
+.theme-toggle:hover {
+  border-color: var(--purple, #7c3aed);
+  transform: scale(1.08);
+}
+
+.theme-toggle.sp-pop {
+  animation: sp-theme-pop 0.42s var(--sp-ease);
+}
+
+.to-top:hover {
+  transform: translate3d(0, -3px, 0) scale(1.06);
+  box-shadow: 0 10px 22px rgba(124, 58, 237, 0.35);
+}
+
+/* ---------- 10. Smooth Progress Bars & Details ---------- */
+.progress-bar > span,
+.progress-fill,
+.bar-fill,
+.strength-bar,
+.jp-bar > i,
+.as-track > span {
+  transition: width 0.7s var(--sp-ease), background-color 0.3s var(--sp-ease);
+}
+
+.form-alert:not([hidden]) {
+  animation: sp-fade-up 0.28s var(--sp-ease) both;
+}
+
+details[open] > *:not(summary) {
+  animation: sp-fade-up 0.3s var(--sp-ease) both;
+}
+
+/* ---------- 11. Accessibility: Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .sp-scroll-progress {
+    display: none;
+  }
+  html.sp-anim-ready .sp-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
