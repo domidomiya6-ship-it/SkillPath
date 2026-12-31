@@ -178,35 +178,90 @@ function renderCompletion() {
   });
 }
 
-/* ---- 5. Upload a profile picture (saved in this browser when possible) ---- */
+/* ---- 5. Upload a profile picture (auto-resized and saved to browser + account) ---- */
+function compressProfilePhoto(file) {
+  return new Promise((resolve, reject) => {
+    const objectUrl = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        URL.revokeObjectURL(objectUrl);
+        let w = img.naturalWidth || img.width;
+        let h = img.naturalHeight || img.height;
+        if (!w || !h) { reject(new Error("Empty image")); return; }
+        const maxDim = 400;
+        if (w > maxDim || h > maxDim) {
+          const scale = Math.min(maxDim / w, maxDim / h);
+          w = Math.max(1, Math.round(w * scale));
+          h = Math.max(1, Math.round(h * scale));
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+        const tryEncode = mime => {
+          const qualities = [0.82, 0.72, 0.62, 0.5];
+          for (let i = 0; i < qualities.length; i++) {
+            const out = canvas.toDataURL(mime, qualities[i]);
+            if (out.startsWith("data:" + mime) && out.length <= 180000) return out;
+          }
+          return "";
+        };
+        resolve(tryEncode("image/webp") || tryEncode("image/jpeg") || canvas.toDataURL("image/jpeg", 0.7));
+      } catch (err) {
+        reject(err);
+      }
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      reject(new Error("Could not decode image"));
+    };
+    img.src = objectUrl;
+  });
+}
+
 function setupPhotoUpload() {
   const input = $("photoInput");
   const msg = $("photoMsg");
   $("avatarBtn").addEventListener("click", () => input.click());
 
-  input.addEventListener("change", () => {
+  input.addEventListener("change", async () => {
     const file = input.files[0];
     if (!file) return;
-    if (!file.type.startsWith("image/")) { msg.textContent = "Please choose an image file."; return; }
-    if (file.size > 2 * 1024 * 1024)     { msg.textContent = "Image must be smaller than 2 MB."; return; }
+    const okType = /^image\//i.test(file.type || "") || /\.(jpe?g|png|webp|gif)$/i.test(file.name || "");
+    if (!okType) { msg.textContent = "Please choose an image file."; input.value = ""; return; }
+    if (file.size > 20 * 1024 * 1024) { msg.textContent = "Image must be smaller than 20 MB."; input.value = ""; return; }
 
-    const reader = new FileReader();
-    reader.onload = () => {
-      student.photo = reader.result;
-      let savedOk = false;
-      try {
-        const current = readSavedProfile();
-        current.photo = student.photo;
-        localStorage.setItem(PROFILE_STORE, JSON.stringify(current));
-        savedOk = true;
-      } catch (e) { savedOk = false; }
-      msg.textContent = savedOk
-        ? "Profile picture updated and saved in this browser."
-        : "Preview updated (the image was too large to save in browser storage).";
-      renderAvatar();
-      renderCompletion();
-    };
-    reader.readAsDataURL(file);
+    try {
+      student.photo = await compressProfilePhoto(file);
+    } catch (e) {
+      msg.textContent = "Sorry, that image could not be processed. Try a JPG or PNG photo.";
+      input.value = "";
+      return;
+    }
+
+    let savedOk = false;
+    try {
+      const current = readSavedProfile();
+      current.photo = student.photo;
+      localStorage.setItem(PROFILE_STORE, JSON.stringify(current));
+      savedOk = true;
+    } catch (e) { savedOk = false; }
+
+    renderAvatar();
+    renderCompletion();
+    if (!savedOk) {
+      msg.textContent = "Preview updated (the image was too large to save in browser storage).";
+      return;
+    }
+    if (typeof window.skillpathFlushSync === "function") {
+      const res = await window.skillpathFlushSync(PROFILE_STORE);
+      msg.textContent = res && res.ok
+        ? "Profile picture updated and saved to your account."
+        : "Profile picture updated and saved in this browser.";
+    } else {
+      msg.textContent = "Profile picture updated and saved in this browser.";
+    }
   });
 }
 

@@ -158,8 +158,9 @@
   </dialog>
   <dialog class="modal" id="deleteDialog" aria-labelledby="dlTitle">
     <h3 id="dlTitle">Delete your account?</h3>
-    <p>This permanently deletes your account and all saved progress. To confirm, type <b>DELETE</b> to confirm.</p>
-    <input type="text" id="delConfirm" class="del-input" aria-label="Type DELETE to confirm" autocomplete="off">
+    <p>This permanently deletes your account and all saved progress. Type <b>DELETE</b> below to confirm.</p>
+    <input type="text" id="delConfirm" class="del-input" placeholder="DELETE" autocapitalize="characters" spellcheck="false" aria-label="Type DELETE to confirm" autocomplete="off">
+    <p class="hint" id="delHint" aria-live="polite"></p>
     <div class="modal-actions"><button type="button" class="btn btn-outline" data-close>Cancel</button><button type="button" class="btn btn-danger" id="delGo" disabled>Delete account</button></div>
   </dialog>
 

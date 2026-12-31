@@ -85,7 +85,7 @@ a.chip-user:hover { border-color: var(--purple); }
 [data-theme="dark"] .skill-list li, [data-theme="dark"] .chips span { background: #0B1120; }
 [data-theme="dark"] .fg label, [data-theme="dark"] .ep-icon { color: #E2E8F0; }
 [data-theme="dark"] .crumbs a, [data-theme="dark"] .btn-quiet:hover { color: #A78BFA; }
-[data-theme="dark"] .btn-outline { border-color: #C7D2FE; color: #C7D2FE; }
+[data-theme="dark"] .btn-outline { background: transparent; border-color: #C7D2FE; color: #C7D2FE; }
 [data-theme="dark"] .note { background: #3B2F0B; border-color: #78560F; color: #FCD34D; }
 [data-theme="dark"] .alert.success { background: #0F2A1A; border-color: #166534; color: #86EFAC; }
 [data-theme="dark"] .alert.error { background: #3B1212; border-color: #7F1D1D; color: #FCA5A5; }

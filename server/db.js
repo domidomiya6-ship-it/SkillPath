@@ -186,13 +186,13 @@ function dataMapKey(userId, key) {
 function executeMemoryQuery(sql, params = []) {
   const q = normalizeSql(sql);
 
-  if (/^SELECT id FROM users WHERE email = \?$/i.test(q)) {
+  if (/^SELECT id FROM users WHERE (?:LOWER\()?email\)? = \?$/i.test(q)) {
     const email = String(params[0] || "").toLowerCase();
     const rows = users.filter(u => u.email.toLowerCase() === email).map(u => ({ id: u.id }));
     return [rows];
   }
 
-  if (/^SELECT id, password_hash FROM users WHERE email = \?$/i.test(q)) {
+  if (/^SELECT id, password_hash FROM users WHERE (?:LOWER\()?email\)? = \?$/i.test(q)) {
     const email = String(params[0] || "").toLowerCase();
     const rows = users
       .filter(u => u.email.toLowerCase() === email)

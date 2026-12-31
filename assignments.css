@@ -191,10 +191,10 @@ html[data-theme="dark"] .as-method-card summary{background:#221d2a !important;co
 .ca-scale span{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--border);border-radius:10px;font-weight:800}
 .ca-scale input:checked+span{background:#6d28d9;border-color:#6d28d9;color:#fff}
 .ca-score{margin:8px 0 0;font-weight:700;font-size:14px}
-.ca-sample{margin-top:16px}
+.ca-sample{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .ca-btn{border:1px solid #6d28d9;background:transparent;color:#6d28d9;border-radius:9px;padding:9px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .ca-btn:disabled{opacity:.5;cursor:not-allowed}
-.ca-sample-body{margin-top:10px;padding:12px 14px;border-left:4px solid #078ca5;background:#f2eef8;border-radius:8px}
+.ca-sample-body{flex:1 1 100%;margin-top:4px;padding:12px 14px;border-left:4px solid #078ca5;background:#f2eef8;border-radius:8px}
 .ca-sample-body p{margin:6px 0 0}
 .ca-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:16px}
 .ca-done{font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center}

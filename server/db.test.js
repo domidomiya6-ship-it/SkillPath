@@ -31,10 +31,13 @@ test("in-memory db handles user CRUD, unique constraints, upsert, cascade delete
     err => err.code === "ER_DUP_ENTRY" && err.sqlMessage.includes("student_id")
   );
 
-  // Select user
+  // Select user (direct and LOWER(email) variants)
   const [byEmail] = await db.pool.query("SELECT id, password_hash FROM users WHERE email = ?", ["alex@vau.ac.lk"]);
   assert.equal(byEmail.length, 1);
   assert.equal(byEmail[0].id, 1);
+  const [byLowerEmail] = await db.pool.query("SELECT id, password_hash FROM users WHERE LOWER(email) = ?", ["alex@vau.ac.lk"]);
+  assert.equal(byLowerEmail.length, 1);
+  assert.equal(byLowerEmail[0].id, 1);
 
   // Upsert user_data
   await db.pool.query(

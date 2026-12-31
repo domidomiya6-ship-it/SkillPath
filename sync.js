@@ -8,20 +8,67 @@
   var SKIP = { "skillpath-theme": 1, "skillpath-lang": 1, "skillpath-remember-email": 1, "skillpath-preview-local-session": 1 };
   var wanted = function (k) { return typeof k === "string" && /^skillpath[-:]/.test(k) && !SKIP[k] && k.indexOf("skillpath-i18n-cache-") !== 0; };
   var timers = {};
+  var pending = {};
 
   function hasPreviewLocalSession() {
     try { return localStorage.getItem(PREVIEW_LOCAL_KEY) === "1"; } catch (e) { return false; }
   }
 
-  function send(key, value) {
-    var opts = { credentials: "same-origin", headers: { "Content-Type": "application/json" } };
-    if (value === null) return fetch("/api/data/" + encodeURIComponent(key), { method: "DELETE", credentials: "same-origin" });
-    return fetch("/api/data/" + encodeURIComponent(key), Object.assign({ method: "PUT", body: JSON.stringify({ value: value }) }, opts));
+  function send(key, value, keepalive) {
+    var headers = { "X-Requested-With": "SkillPath" };
+    if (value === null) {
+      return fetch("/api/data/" + encodeURIComponent(key), {
+        method: "DELETE",
+        credentials: "same-origin",
+        headers: headers,
+        keepalive: Boolean(keepalive)
+      }).then(function (r) {
+        return r.ok ? { ok: true, status: r.status } : r.json().catch(function () { return {}; }).then(function (d) { return { ok: false, status: r.status, error: d.error || "Could not sync changes." }; });
+      });
+    }
+    headers["Content-Type"] = "application/json";
+    var body = JSON.stringify({ value: value });
+    return fetch("/api/data/" + encodeURIComponent(key), {
+      method: "PUT",
+      credentials: "same-origin",
+      headers: headers,
+      body: body,
+      keepalive: Boolean(keepalive && body.length < 60000)
+    }).then(function (r) {
+      return r.ok ? { ok: true, status: r.status } : r.json().catch(function () { return {}; }).then(function (d) { return { ok: false, status: r.status, error: d.error || "Could not sync changes." }; });
+    });
   }
   function queue(key, value) {                       // wait 600 ms so fast typing sends only the last value
+    pending[key] = value;
     clearTimeout(timers[key]);
-    timers[key] = setTimeout(function () { send(key, value).catch(function () {}); }, 600);
+    timers[key] = setTimeout(function () {
+      var v = pending[key];
+      delete pending[key];
+      delete timers[key];
+      send(key, v, false).catch(function () {});
+    }, 600);
   }
+  window.skillpathFlushSync = function (key) {
+    var keys = key ? [key] : Object.keys(pending);
+    var jobs = keys.map(function (k) {
+      if (!(k in pending)) return Promise.resolve({ ok: true, skipped: true });
+      var v = pending[k];
+      clearTimeout(timers[k]);
+      delete timers[k];
+      delete pending[k];
+      return send(k, v, false).catch(function () { return { ok: false, offline: true }; });
+    });
+    return key ? (jobs[0] || Promise.resolve({ ok: true })) : Promise.all(jobs);
+  };
+  window.addEventListener("pagehide", function () {
+    Object.keys(pending).forEach(function (k) {
+      var v = pending[k];
+      clearTimeout(timers[k]);
+      delete timers[k];
+      delete pending[k];
+      try { send(k, v, true).catch(function () {}); } catch (e) {}
+    });
+  });
 
   var _set = Storage.prototype.setItem, _remove = Storage.prototype.removeItem;
   Storage.prototype.setItem = function (k, v) {

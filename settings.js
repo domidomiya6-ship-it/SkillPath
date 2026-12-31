@@ -117,20 +117,43 @@ document.addEventListener("DOMContentLoaded", () => {
   syncTheme();
 
   /* ---- Logout and delete dialogs ---- */
-  const lo = $("logoutDialog"), dd = $("deleteDialog"), conf = $("delConfirm"), go = $("delGo");
+  const lo = $("logoutDialog"), dd = $("deleteDialog"), conf = $("delConfirm"), go = $("delGo"), hint = $("delHint");
   const open = d => (d.showModal ? d.showModal() : null);
+  const checkDeleteText = () => {
+    const raw = conf.value.trim();
+    const ok = raw.toUpperCase() === "DELETE";
+    go.disabled = !ok;
+    if (!hint) return;
+    if (!raw) hint.textContent = "Type the word DELETE (not your email address).";
+    else if (ok) hint.textContent = "Ready to permanently delete your account.";
+    else hint.textContent = "Please type DELETE exactly to enable the Delete account button.";
+  };
   $("logoutBtn").addEventListener("click", () => (lo.showModal ? lo.showModal() : (location.href = "login.html")));
-  $("deleteBtn").addEventListener("click", () => { conf.value = ""; go.disabled = true; open(dd); conf.focus(); });
+  $("deleteBtn").addEventListener("click", () => { conf.value = ""; checkDeleteText(); open(dd); conf.focus(); });
   document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => b.closest("dialog").close()));
-  conf.addEventListener("input", () => { go.disabled = conf.value !== "DELETE"; });
+  conf.addEventListener("input", checkDeleteText);
   go.addEventListener("click", async () => {
-    dd.close();
+    if (conf.value.trim().toUpperCase() !== "DELETE") return;
+    go.disabled = true;
     try {
-      const r = await fetch("/api/account", { method: "DELETE", credentials: "same-origin" });
-      if (!r.ok) throw new Error("failed");
+      const r = await fetch("/api/account", {
+        method: "DELETE",
+        credentials: "same-origin",
+        headers: { "X-Requested-With": "SkillPath" }
+      });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) {
+        dd.close();
+        say("delMsg", "error", data.error || "Could not delete the account. Please try again.");
+        return;
+      }
+      dd.close();
       Object.keys(localStorage).forEach(k => { if (/^skillpath[-:]/.test(k) && k !== "skillpath-theme" && k !== "skillpath-lang" && k.indexOf("skillpath-i18n-cache-") !== 0) localStorage.removeItem(k); });
       location.href = "index.html";
-    } catch (err) { say("delMsg", "error", "Could not delete the account. Please try again."); }
+    } catch (err) {
+      dd.close();
+      say("delMsg", "error", "Could not delete the account. Please try again.");
+    }
   });
 
   /* ---- Mobile menu ---- */

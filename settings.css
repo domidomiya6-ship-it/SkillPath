@@ -71,6 +71,7 @@
 #delMsg { margin: 1rem 0 0; }
 .del-input { width: 100%; margin-top: .4rem; padding: .7rem .9rem; font: inherit; color: var(--text); background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px; }
 .del-input:focus { outline: none; border-color: #DC2626; box-shadow: 0 0 0 3px rgba(220, 38, 38, .18); }
+#delHint { margin: .45rem 0 0; }
 
 @media (max-width: 900px) { .snav { top: 60px; } }
 @media (max-width: 600px) { .info { grid-template-columns: 1fr; } .themes { grid-template-columns: 1fr; } .set-row { align-items: flex-start; } .snav { position: static; } }

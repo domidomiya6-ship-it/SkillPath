@@ -440,7 +440,7 @@ app.post("/api/register", registerLimiter, async (req, res) => {
     const email = t(b.email).toLowerCase();
 
     const [exists] = await db.pool.query(
-      "SELECT id FROM users WHERE email = ?",
+      "SELECT id FROM users WHERE LOWER(email) = ?",
       [email]
     );
 
@@ -512,7 +512,7 @@ app.post("/api/login", loginLimiter, async (req, res) => {
     }
 
     const [rows] = await db.pool.query(
-      "SELECT id, password_hash FROM users WHERE email = ?",
+      "SELECT id, password_hash FROM users WHERE LOWER(email) = ?",
       [email]
     );
 
@@ -521,11 +521,13 @@ app.post("/api/login", loginLimiter, async (req, res) => {
       await bcrypt.compare(password, rows[0].password_hash);
 
     if (!ok) {
-      return res.status(401).json({
-        error: isPreviewDemoAllowed()
-          ? "Incorrect email or password. Accounts in preview reset when the server restarts—create an account or use Try Preview Demo."
-          : "Incorrect email or password."
-      });
+      let msg = "Incorrect email or password.";
+      if (isPreviewDemoAllowed()) {
+        msg = "Incorrect email or password. Accounts in preview reset when the server restarts—create an account or use Try Preview Demo.";
+      } else if (db.mode === "memory" && (process.env.VERCEL || IS_PROD)) {
+        msg = "Incorrect email or password. No persistent database is connected on this server, so previously created accounts may have reset.";
+      }
+      return res.status(401).json({ error: msg });
     }
 
     setLoginCookie(req, res, rows[0].id);

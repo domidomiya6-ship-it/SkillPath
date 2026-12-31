@@ -13,8 +13,52 @@ const YEARS = ["Year 1", "Year 2", "Year 3", "Year 4"];
 const INTERESTS = ["Software development", "UI/UX design", "Software testing", "Data analysis", "Cybersecurity", "Networking", "Cloud and DevOps"];
 const SKILL_IDEAS = ["HTML & CSS", "JavaScript", "Python", "Java", "C#", "C++", "SQL", "Git and GitHub", "Node.js", "React", "Figma", "Networking basics", "Linux", "Manual testing", "Selenium"];
 const LEVELS = ["Beginner", "Intermediate", "Advanced"];
-const MAX_SKILLS = 12, MAX_INTERESTS = 5, MAX_PIC = 2 * 1024 * 1024;
+const MAX_SKILLS = 12, MAX_INTERESTS = 5, MAX_PIC_INPUT = 20 * 1024 * 1024, MAX_PIC_DIM = 400, MAX_PIC_DATA_URL = 180000;
 const STORE = "skillpath-sample-profile";
+
+/* Resize and compress uploaded profile pictures so large phone photos save cleanly in localStorage and sync fast. */
+function compressProfileImage(file) {
+  return new Promise((resolve, reject) => {
+    const objectUrl = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        URL.revokeObjectURL(objectUrl);
+        let w = img.naturalWidth || img.width;
+        let h = img.naturalHeight || img.height;
+        if (!w || !h) { reject(new Error("Empty image")); return; }
+        if (w > MAX_PIC_DIM || h > MAX_PIC_DIM) {
+          const scale = Math.min(MAX_PIC_DIM / w, MAX_PIC_DIM / h);
+          w = Math.max(1, Math.round(w * scale));
+          h = Math.max(1, Math.round(h * scale));
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        const tryEncode = mime => {
+          const qualities = [0.82, 0.72, 0.62, 0.5];
+          let out = "";
+          for (let i = 0; i < qualities.length; i++) {
+            out = canvas.toDataURL(mime, qualities[i]);
+            if (out.startsWith("data:" + mime) && out.length <= MAX_PIC_DATA_URL) return out;
+          }
+          return out.startsWith("data:" + mime) ? out : "";
+        };
+        const result = tryEncode("image/webp") || tryEncode("image/jpeg") || canvas.toDataURL("image/jpeg", 0.7);
+        resolve(result);
+      } catch (err) {
+        reject(err);
+      }
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      reject(new Error("Could not decode image"));
+    };
+    img.src = objectUrl;
+  });
+}
 
 /* Pure validation: returns { field: message } (empty object = valid) */
 function validateProfile(v) {
@@ -89,15 +133,26 @@ document.addEventListener("DOMContentLoaded", () => {
     $("topAv").innerHTML = avatar ? `<img src="${avatar}" alt="">` : initials(name);
     $("topName").textContent = name.trim() || "Student";
   }
-  $("picInput").addEventListener("change", e => {
+  $("picInput").addEventListener("change", async e => {
     const f = e.target.files[0]; if (!f) return;
     $("picError").textContent = "";
-    if (!["image/jpeg", "image/png", "image/webp"].includes(f.type)) { $("picError").textContent = "Please choose a JPG, PNG or WebP image."; e.target.value = ""; return; }
-    if (f.size > MAX_PIC) { $("picError").textContent = "That image is larger than 2 MB. Choose a smaller one."; e.target.value = ""; return; }
-    const r = new FileReader();
-    r.onload = () => { avatar = r.result; renderPic(); markDirty(); };
-    r.onerror = () => { $("picError").textContent = "Sorry, that image could not be read."; };
-    r.readAsDataURL(f);
+    const okType = /^image\/(jpeg|jpg|png|webp|gif)$/i.test(f.type || "") || /\.(jpe?g|png|webp|gif)$/i.test(f.name || "");
+    if (!okType) { $("picError").textContent = "Please choose a JPG, PNG or WebP image."; e.target.value = ""; return; }
+    if (f.size > MAX_PIC_INPUT) { $("picError").textContent = "That image is larger than 20 MB. Choose a smaller one."; e.target.value = ""; return; }
+    try {
+      avatar = await compressProfileImage(f);
+      renderPic();
+      markDirty();
+    } catch (err) {
+      if (f.size <= 300 * 1024) {
+        const r = new FileReader();
+        r.onload = () => { avatar = r.result; renderPic(); markDirty(); };
+        r.onerror = () => { $("picError").textContent = "Sorry, that image could not be read."; };
+        r.readAsDataURL(f);
+      } else {
+        $("picError").textContent = "Sorry, that image could not be processed. Try a JPG or PNG photo.";
+      }
+    }
   });
   $("picRemove").addEventListener("click", () => { avatar = null; $("picInput").value = ""; $("picError").textContent = ""; renderPic(); markDirty(); });
 
@@ -158,9 +213,19 @@ document.addEventListener("DOMContentLoaded", () => {
       try { localStorage.setItem(STORE, JSON.stringify(v)); } catch (err2) {}
     }
     fill(v, avatar); baseline = snapshot(read()); markDirty();
-    alertMsg("success", saveOk
-      ? "Changes saved in this browser."
-      : "Profile details saved, but the picture was too large for browser storage.");
+    if (!saveOk) {
+      alertMsg("error", "Profile details saved, but the picture was too large for browser storage.");
+      return;
+    }
+    if (typeof window.skillpathFlushSync === "function") {
+      window.skillpathFlushSync(STORE).then(res => {
+        if (res && res.ok) alertMsg("success", "Changes saved to your account.");
+        else if (res && res.offline) alertMsg("success", "Changes saved in this browser.");
+        else alertMsg("error", (res && res.error) ? `Saved in this browser, but server sync failed: ${res.error}` : "Saved in this browser, but could not sync to your account.");
+      });
+    } else {
+      alertMsg("success", "Changes saved in this browser.");
+    }
   });
   $("resetBtn").addEventListener("click", () => { fill(saved, savedAvatar); baseline = snapshot(read()); markDirty(); alertMsg("success", "The form was reset to your last saved details."); });
   const dlg = $("discardDialog");

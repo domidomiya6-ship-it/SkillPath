@@ -79,8 +79,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const miss = Rules.missing(s);
     card.querySelector("[data-missing]").textContent = ready ? "" : "To complete: " + miss.join(", ") + ".";
     const att = Rules.attempted(s), btn = card.querySelector("[data-sample-btn]"), body = card.querySelector("[data-sample]");
-    btn.disabled = !att && !s.showSample;
-    card.querySelector("[data-sample-hint]").textContent = att || s.showSample ? "" : "Try the task first. Sample guidance opens after you write your work.";
+    btn.disabled = false;
+    card.querySelector("[data-sample-hint]").textContent = att ? "" : "Tip: try writing your own attempt first for the best practice.";
     body.hidden = !s.showSample;
     btn.setAttribute("aria-expanded", String(!!s.showSample));
     btn.textContent = s.showSample ? "Hide sample guidance" : "Show sample guidance";
@@ -140,7 +140,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const btn = e.target.closest("[data-sample-btn]");
     if (!btn) return;
     const card = btn.closest(".ca-task"), s = taskState(card.dataset.task);
-    if (!s.showSample && !Rules.attempted(s)) return;      // sample guidance only after an attempt
     s.showSample = !s.showSample;
     save(); updateCard(card);
   });
